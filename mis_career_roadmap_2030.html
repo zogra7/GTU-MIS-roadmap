@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIS Career Roadmap 2030 — Gebze Technical University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #141418;
+    --bg3: #1c1c22;
+    --bg4: #242430;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #f0efe8;
+    --text2: #9998a0;
+    --text3: #6a6972;
+    --accent: #e8c87a;
+    --accent2: #5dcaa5;
+    --accent3: #af91e8;
+    --danger: #e87a7a;
+    --warn: #e8a87a;
+    --safe: #7ae8b5;
+    --blue: #7ab5e8;
+    --font-head: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --r: 10px;
+    --r2: 6px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: var(--text3); font-size: 12px; font-weight: 500;
+    text-decoration: none; padding: 14px 14px;
+    white-space: nowrap; letter-spacing: 0.06em; text-transform: uppercase;
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+  }
+  nav a:hover { color: var(--text); border-color: var(--accent); }
+  nav .logo {
+    color: var(--accent); font-family: var(--font-head);
+    font-size: 15px; margin-right: 1.5rem; white-space: nowrap; flex-shrink: 0;
+    font-weight: 700; border: none !important;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    max-width: 900px; margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(232,200,122,0.1);
+    color: var(--accent); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(232,200,122,0.25);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.18;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero p {
+    color: var(--text2); font-size: 1.1rem; max-width: 640px;
+    margin-bottom: 2rem; line-height: 1.8;
+  }
+  .sources-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .source-tag {
+    background: var(--bg3); border: 1px solid var(--border2);
+    color: var(--text2); font-size: 11px; padding: 4px 10px;
+    border-radius: 20px; font-weight: 500;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 900px; margin: 0 auto;
+    padding: 3.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+  }
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700; margin-bottom: 0.6rem;
+    line-height: 1.25; color: var(--text);
+  }
+  .section-intro {
+    color: var(--text2); font-size: 1rem;
+    margin-bottom: 2.5rem; max-width: 680px; line-height: 1.75;
+  }
+  h3 {
+    font-family: var(--font-head);
+    font-size: 1.3rem; font-weight: 700;
+    margin: 2rem 0 0.75rem; color: var(--text);
+  }
+  p { color: var(--text2); margin-bottom: 1rem; line-height: 1.75; }
+  strong { color: var(--text); font-weight: 600; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 1.25rem 1.5rem;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .card h4 {
+    font-size: 1rem; font-weight: 600; color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .card p { font-size: 0.9rem; margin-bottom: 0; }
+
+  /* ADVANTAGE TABLE */
+  .adv-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+  .adv-table th {
+    background: var(--bg3); color: var(--text2);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border2);
+    font-weight: 600;
+  }
+  .adv-table td {
+    padding: 10px 14px; font-size: 0.88rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2); vertical-align: top;
+  }
+  .adv-table tr:hover td { background: var(--bg3); }
+  .adv-win { color: var(--safe); font-weight: 500; }
+  .adv-neutral { color: var(--accent); }
+  .adv-weak { color: var(--text3); }
+
+  /* SCORE BARS */
+  .spec-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 1.25rem 1.5rem;
+    margin-bottom: 0.9rem;
+  }
+  .spec-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.75rem; gap: 1rem;
+  }
+  .spec-title-area {}
+  .spec-name { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+  .spec-subtitle { font-size: 0.82rem; color: var(--text3); margin-top: 2px; }
+  .spec-score-badge {
+    font-family: var(--font-mono); font-size: 1.4rem; font-weight: 600;
+    flex-shrink: 0; padding: 4px 12px; border-radius: var(--r2);
+  }
+  .score-s { background: rgba(90,200,130,0.12); color: var(--safe); }
+  .score-a { background: rgba(232,200,122,0.12); color: var(--accent); }
+  .score-b { background: rgba(122,181,232,0.1); color: var(--blue); }
+  .score-c { background: rgba(180,180,200,0.1); color: var(--text3); }
+  .spec-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; }
+  .bar-label { font-size: 11px; color: var(--text3); width: 90px; flex-shrink: 0; }
+  .bar-track {
+    flex: 1; height: 5px; background: var(--bg4); border-radius: 3px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-high { background: var(--safe); }
+  .bar-med { background: var(--accent); }
+  .bar-low { background: var(--danger); }
+  .spec-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+  .tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 20px;
+    border: 1px solid var(--border2); color: var(--text3);
+    font-family: var(--font-mono);
+  }
+  .tag-cert { color: var(--accent3); border-color: rgba(175,145,232,0.25); }
+  .tag-tool { color: var(--blue); border-color: rgba(122,181,232,0.25); }
+
+  /* RISK MATRIX */
+  .risk-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .risk-card {
+    border-radius: var(--r); padding: 1.2rem 1.4rem;
+    border: 1px solid;
+  }
+  .risk-safe { background: rgba(90,200,130,0.05); border-color: rgba(90,200,130,0.2); }
+  .risk-warn { background: rgba(232,168,122,0.06); border-color: rgba(232,168,122,0.22); }
+  .risk-danger { background: rgba(232,122,122,0.05); border-color: rgba(232,122,122,0.2); }
+  .risk-info { background: rgba(122,181,232,0.05); border-color: rgba(122,181,232,0.2); }
+  .risk-title {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; margin-bottom: 0.6rem; font-family: var(--font-mono);
+  }
+  .risk-safe .risk-title { color: var(--safe); }
+  .risk-warn .risk-title { color: var(--warn); }
+  .risk-danger .risk-title { color: var(--danger); }
+  .risk-info .risk-title { color: var(--blue); }
+  .risk-list { list-style: none; }
+  .risk-list li {
+    font-size: 0.87rem; padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text2);
+  }
+  .risk-list li:last-child { border: none; }
+
+  /* WINNER CARDS */
+  .winner-card {
+    background: linear-gradient(135deg, rgba(232,200,122,0.07), rgba(93,202,165,0.05));
+    border: 1px solid rgba(232,200,122,0.2);
+    border-radius: var(--r); padding: 1.75rem 2rem; margin-bottom: 1.5rem;
+  }
+  .winner-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); font-family: var(--font-mono); margin-bottom: 0.4rem;
+  }
+  .winner-title {
+    font-family: var(--font-head); font-size: 1.6rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.6rem;
+  }
+  .winner-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.75rem 0; }
+  .meta-pill {
+    font-size: 11px; padding: 4px 12px; border-radius: 20px;
+    font-weight: 500;
+  }
+  .pill-green { background: rgba(90,200,130,0.12); color: var(--safe); }
+  .pill-amber { background: rgba(232,200,122,0.12); color: var(--accent); }
+  .pill-blue { background: rgba(122,181,232,0.1); color: var(--blue); }
+  .pill-purple { background: rgba(175,145,232,0.1); color: var(--accent3); }
+
+  /* TIMELINE */
+  .timeline { position: relative; margin-top: 1.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 22px; top: 0; bottom: 0;
+    width: 1px; background: var(--border2);
+  }
+  .tl-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+  .tl-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--bg3); border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+    color: var(--accent); flex-shrink: 0; z-index: 1;
+  }
+  .tl-content { flex: 1; }
+  .tl-year {
+    font-size: 13px; color: var(--accent); font-weight: 600;
+    font-family: var(--font-mono); margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem;
+  }
+  .tl-items { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+  .tl-tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 20px;
+    border: 1px solid var(--border2); color: var(--text2);
+  }
+  .tl-text { font-size: 0.9rem; color: var(--text2); line-height: 1.65; }
+
+  /* SKILL TABLE */
+  .skill-section { margin-bottom: 2rem; }
+  .skill-cat {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); font-family: var(--font-mono);
+    padding: 0.5rem 0; margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--border); gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .skill-name { font-size: 0.92rem; font-weight: 500; color: var(--text); flex: 0 0 160px; }
+  .skill-importance {
+    font-size: 11px; padding: 2px 9px; border-radius: 20px;
+    font-weight: 600;
+  }
+  .imp-critical { background: rgba(90,200,130,0.12); color: var(--safe); }
+  .imp-high { background: rgba(232,200,122,0.12); color: var(--accent); }
+  .imp-medium { background: rgba(122,181,232,0.1); color: var(--blue); }
+  .skill-note { font-size: 0.83rem; color: var(--text3); flex: 1; text-align: right; }
+
+  /* 24-MONTH TABLE */
+  .month-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 0.84rem; }
+  .month-table th {
+    background: var(--bg3); color: var(--text3);
+    font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase;
+    padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border2);
+    font-weight: 600;
+  }
+  .month-table td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border);
+    color: var(--text2); vertical-align: top;
+  }
+  .month-table tr:hover td { background: var(--bg3); }
+  .month-num {
+    color: var(--text3); font-family: var(--font-mono); font-size: 11px;
+    white-space: nowrap;
+  }
+  .phase-q1 { color: var(--accent3); }
+  .phase-q2 { color: var(--blue); }
+  .phase-q3 { color: var(--safe); }
+  .phase-q4 { color: var(--accent); }
+
+  /* BRUTAL SECTION */
+  .brutal-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;
+  }
+  .brutal-card {
+    border-radius: var(--r); padding: 1.2rem 1.4rem; border: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .brutal-head {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.6rem; font-family: var(--font-mono);
+  }
+  .overrated .brutal-head { color: var(--danger); }
+  .underrated .brutal-head { color: var(--safe); }
+  .worth .brutal-head { color: var(--accent); }
+  .waste .brutal-head { color: var(--text3); }
+  .brutal-item {
+    font-size: 0.88rem; padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text2);
+  }
+  .brutal-item:last-child { border: none; }
+  .brutal-item span { color: var(--text3); font-size: 0.8rem; }
+
+  /* FINAL MANIFESTO */
+  .manifesto {
+    background: var(--bg2); border: 1px solid rgba(232,200,122,0.25);
+    border-radius: var(--r); padding: 2rem 2.25rem; margin-top: 2rem;
+  }
+  .manifesto-head {
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .manifesto p {
+    font-size: 1rem; color: var(--text2); line-height: 1.8;
+    margin-bottom: 0.75rem;
+  }
+  .manifesto strong { color: var(--text); }
+  .manifesto-action {
+    background: var(--bg3); border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem; border-radius: 0 var(--r2) var(--r2) 0;
+    font-size: 0.92rem; color: var(--text2); margin: 0.5rem 0;
+    font-family: var(--font-mono);
+  }
+
+  /* INTERNSHIP TARGET TABLE */
+  .intern-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+  .intern-table th {
+    background: var(--bg3); color: var(--text3);
+    font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase;
+    padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border2);
+  }
+  .intern-table td {
+    padding: 9px 12px; font-size: 0.88rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2); vertical-align: middle;
+  }
+  .intern-table tr:hover td { background: var(--bg3); }
+  .realistic-badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600;
+  }
+  .r-very { background: rgba(90,200,130,0.12); color: var(--safe); }
+  .r-moderate { background: rgba(232,200,122,0.12); color: var(--accent); }
+  .r-hard { background: rgba(232,122,122,0.1); color: var(--danger); }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .portfolio-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 1.2rem;
+  }
+  .p-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .p-title { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+  .p-items { list-style: none; }
+  .p-items li {
+    font-size: 0.82rem; color: var(--text3); padding: 2px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .p-items li::before { content: '›  '; color: var(--accent); }
+
+  /* COLLAPSIBLE */
+  details { margin-bottom: 0.6rem; }
+  summary {
+    cursor: pointer; padding: 10px 14px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--r2); font-size: 0.9rem; font-weight: 500;
+    color: var(--text); list-style: none; display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--accent); font-size: 1.1rem; }
+  details[open] summary::after { content: '−'; }
+  details[open] summary {
+    border-radius: var(--r2) var(--r2) 0 0; border-bottom-color: transparent;
+  }
+  .detail-body {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-top: none; border-radius: 0 0 var(--r2) var(--r2);
+    padding: 1rem 1.25rem; font-size: 0.88rem; color: var(--text2); line-height: 1.7;
+  }
+  .detail-body ul { padding-left: 1.2rem; }
+  .detail-body li { margin-bottom: 4px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    color: var(--text3); font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+  }
+  footer span { color: var(--accent); }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(175,145,232,0.07); border-left: 3px solid var(--accent3);
+    padding: 0.9rem 1.1rem; border-radius: 0 var(--r2) var(--r2) 0;
+    margin: 1rem 0; font-size: 0.92rem; color: var(--text2);
+  }
+  .callout strong { color: var(--accent3); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 640px) {
+    .risk-grid, .brutal-grid { grid-template-columns: 1fr; }
+    .spec-bars { grid-template-columns: 1fr; }
+    nav a { padding: 14px 10px; font-size: 11px; }
+    .month-table { font-size: 0.78rem; }
+    .month-table th, .month-table td { padding: 6px 7px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">MIS 2030</span>
+  <a href="#part1">The Degree</a>
+  <a href="#part2">Rankings</a>
+  <a href="#part3">Best Path</a>
+  <a href="#part4">Internships</a>
+  <a href="#part5">Skills</a>
+  <a href="#part6">Portfolio</a>
+  <a href="#part7">24 Months</a>
+  <a href="#part8">Brutal Truth</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Evidence-Based Career Intelligence · 2026 Edition</div>
+  <h1>The <em>Future-Proof</em> MIS Career Roadmap to 2030</h1>
+  <p>Built for MIS students at Gebze Technical University. Every claim is grounded in current labor market data — WEF Future of Jobs 2025, McKinsey, Gartner, Deloitte, LinkedIn, and real hiring trends.</p>
+  <div class="sources-row">
+    <span class="source-tag">WEF Future of Jobs 2025</span>
+    <span class="source-tag">McKinsey Global Institute</span>
+    <span class="source-tag">Gartner 2025</span>
+    <span class="source-tag">Deloitte</span>
+    <span class="source-tag">LinkedIn Jobs Data</span>
+    <span class="source-tag">CompTIA 2025</span>
+    <span class="source-tag">BLS Projections 2034</span>
+    <span class="source-tag">AI Workforce Consortium</span>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<section style="padding-top: 2rem; padding-bottom: 1rem;">
+  <div class="callout">
+    <strong>The macro picture:</strong> The WEF Future of Jobs Report 2025, drawing on 1,000+ employers representing 14 million workers, forecasts 170 million new jobs created and 92 million displaced by 2030 — a net gain of 78 million. AI and big data are the single fastest-growing skill category. Cybersecurity is #2. Analytical thinking remains the #1 core skill employers demand. 39% of current skills will be obsolete by 2030. You have roughly 3 years to position yourself correctly. This document tells you exactly how.
+  </div>
+</section>
+
+<!-- PART 1 -->
+<section id="part1">
+  <div class="section-label">Part 1</div>
+  <h2>Analyzing the MIS Degree</h2>
+  <p class="section-intro">What makes MIS uniquely valuable — and what most MIS students get completely wrong.</p>
+
+  <h3>What MIS graduates are uniquely positioned to do</h3>
+  <p>MIS occupies a deliberate gap in the market: you are neither a pure technologist nor a pure business person. You are the translator, the bridge, the person who can walk into a boardroom and a server room in the same afternoon and be taken seriously in both. In a world where every business problem is now a technology problem and every technology problem is a business problem, this is an increasingly scarce and valuable position.</p>
+  <p>Specifically, MIS graduates can: own the full lifecycle of a business technology solution (from requirements gathering to deployment to governance), communicate with engineers without a CS degree, communicate with executives without an MBA, evaluate AI tools for real business impact rather than hype, lead digital transformation initiatives, and manage information risk — all skills that pure CS graduates and pure business graduates struggle to combine.</p>
+
+  <h3>MIS vs. other degrees — competitive comparison</h3>
+  <table class="adv-table">
+    <thead>
+      <tr>
+        <th>Degree</th>
+        <th>Their Advantage</th>
+        <th>Your Advantage Over Them</th>
+        <th>Where You Lose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Computer Science</strong></td>
+        <td>Deep algorithms, systems programming, research roles</td>
+        <td class="adv-win">You understand business context; they often can't explain ROI. You can lead projects; they often can't work with non-technical stakeholders.</td>
+        <td class="adv-weak">Pure software engineering, ML research, kernel development</td>
+      </tr>
+      <tr>
+        <td><strong>Software Engineering</strong></td>
+        <td>Code quality, architecture, senior dev roles</td>
+        <td class="adv-win">Business analysis, product strategy, consulting, ERP. You can pivot without writing production code.</td>
+        <td class="adv-weak">Senior software engineer track at FAANG</td>
+      </tr>
+      <tr>
+        <td><strong>Business Administration</strong></td>
+        <td>Strategic frameworks, finance, marketing, MBA pipeline</td>
+        <td class="adv-win">You can implement, not just strategize. Tech fluency is increasingly a premium skill. AI tool adoption — you're much faster.</td>
+        <td class="adv-weak">Corporate finance, pure marketing, C-suite strategy without tech context</td>
+      </tr>
+      <tr>
+        <td><strong>Data Science</strong></td>
+        <td>Statistical modeling, ML engineering, research</td>
+        <td class="adv-win">Business framing of data problems — they often solve the wrong question elegantly. Stakeholder management, project leadership.</td>
+        <td class="adv-weak">Deep ML research, statistical rigor, Kaggle-type competitions</td>
+      </tr>
+      <tr>
+        <td><strong>Cybersecurity</strong></td>
+        <td>Deep technical security skills, certifications track</td>
+        <td class="adv-win">GRC, compliance, security management, business risk — security majors struggle with the "so what?" for business. MIS is naturally positioned for security management roles.</td>
+        <td class="adv-weak">Penetration testing, malware analysis, forensics</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>The biggest mistakes MIS students make</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>🚫 Staying surface-level technical</h4>
+      <p>Learning just enough SQL, Excel and PowerPoint to pass courses. By graduation, a data engineering bootcamp graduate will outcompete you on technical skills unless you go deep on at least one technical stack.</p>
+    </div>
+    <div class="card">
+      <h4>🚫 No portfolio, no proof</h4>
+      <p>MIS graduates often have nothing to show employers. No GitHub. No dashboards. No case studies. This is a fatal mistake in a market where CS students have years of side projects.</p>
+    </div>
+    <div class="card">
+      <h4>🚫 Chasing generic certifications</h4>
+      <p>Getting PMP without project experience, or ITIL without IT context. Certifications without projects to back them up are resume decorations, not differentiators.</p>
+    </div>
+    <div class="card">
+      <h4>🚫 Ignoring the AI layer</h4>
+      <p>Not understanding that every MIS role in 2026+ requires AI fluency — not building AI, but understanding it well enough to govern, evaluate, and implement AI tools for business.</p>
+    </div>
+    <div class="card">
+      <h4>🚫 Targeting only Turkish companies</h4>
+      <p>Turkey has a growing tech ecosystem but the salary ceiling is much lower without international exposure. European companies, remote-first startups, and global firms pay 3-5x more.</p>
+    </div>
+    <div class="card">
+      <h4>🚫 Being a generalist with no depth</h4>
+      <p>MIS is naturally broad. That's the problem. Employers want "T-shaped" professionals — broad awareness but genuine depth in one area. Pick your specialization by Year 2 and commit.</p>
+    </div>
+  </div>
+
+  <h3>Specializations with the strongest competitive advantage for MIS</h3>
+  <div class="risk-grid">
+    <div class="risk-card risk-safe">
+      <div class="risk-title">Tier 1 — Maximum advantage</div>
+      <ul class="risk-list">
+        <li>Data Engineering + Business Context</li>
+        <li>Cloud Architecture + Security</li>
+        <li>AI Governance + Policy</li>
+        <li>AI Product Management</li>
+      </ul>
+    </div>
+    <div class="risk-card risk-info">
+      <div class="risk-title">Tier 2 — Strong positioning</div>
+      <ul class="risk-list">
+        <li>Business Intelligence + Strategy</li>
+        <li>Cybersecurity + GRC</li>
+        <li>Digital Transformation Consulting</li>
+        <li>FinTech Systems</li>
+      </ul>
+    </div>
+    <div class="risk-card risk-warn">
+      <div class="risk-title">Tier 3 — Acceptable but crowded</div>
+      <ul class="risk-list">
+        <li>Business Analysis (commoditizing)</li>
+        <li>ERP/SAP Consulting</li>
+        <li>Supply Chain Analytics</li>
+        <li>IT Audit</li>
+      </ul>
+    </div>
+    <div class="risk-card risk-danger">
+      <div class="risk-title">Declining value — avoid alone</div>
+      <ul class="risk-list">
+        <li>Pure business analysis without AI layer</li>
+        <li>Standard BI reporting without data engineering</li>
+        <li>Traditional IT support / helpdesk</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2 -->
+<section id="part2">
+  <div class="section-label">Part 2</div>
+  <h2>Specialization Rankings (Scored /100)</h2>
+  <p class="section-intro">Each specialization is scored on demand forecast, AI replacement risk (lower = better survival), salary potential, remote work potential, internship access, and difficulty. Overall score reflects long-term value to 2030.</p>
+
+  <!-- TIER S -->
+  <div style="font-family: var(--font-mono); font-size: 12px; color: var(--safe); letter-spacing: 0.1em; margin: 1.5rem 0 0.6rem; text-transform: uppercase;">S Tier — Build your career around these</div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Data Engineering</div>
+        <div class="spec-subtitle">Building the pipelines AI runs on. The invisible backbone of every modern tech company.</div>
+      </div>
+      <div class="spec-score-badge score-s">92/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-high" style="width:95%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-high" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-high" style="width:92%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-high" style="width:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-med" style="width:70%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-low" style="width:78%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">Google Data Engineer</span>
+      <span class="tag tag-cert">dbt Analytics Engineer</span>
+      <span class="tag tag-cert">AWS Data Analytics Specialty</span>
+      <span class="tag tag-tool">Python</span>
+      <span class="tag tag-tool">Spark</span>
+      <span class="tag tag-tool">dbt</span>
+      <span class="tag tag-tool">Airflow</span>
+      <span class="tag tag-tool">Snowflake</span>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.87rem; color: var(--text3);">CompTIA projects 414% growth for data scientists and analysts by 2035. Data engineers build the infrastructure they work on. Every AI implementation requires clean data pipelines — demand is non-negotiable. Salary range: $100K–$180K USD globally. MIS is perfectly positioned here because DE requires both technical skills and understanding of business data requirements.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">AI Governance &amp; Risk</div>
+        <div class="spec-subtitle">The fastest-growing new job category. 150% demand growth in 2025 alone.</div>
+      </div>
+      <div class="spec-score-badge score-s">91/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-high" style="width:97%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-high" style="width:96%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-high" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-high" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-med" style="width:55%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:55%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">ISO 42001 (AI Management)</span>
+      <span class="tag tag-cert">CIPP/E (EU AI Act)</span>
+      <span class="tag tag-cert">CDPSE</span>
+      <span class="tag tag-tool">AI Risk Frameworks</span>
+      <span class="tag tag-tool">EU AI Act</span>
+      <span class="tag tag-tool">NIST AI RMF</span>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.87rem; color: var(--text3);">Per AI Workforce Consortium 2025: AI risk and governance specialist is among the top 10 fastest-growing ICT roles. Demand for AI governance skills is up 150%, AI ethics skills up 125%. EU AI Act enforcement creates compliance demand across all industries. MIS is the ideal background — you understand both the tech and the business risk side. Almost no supply of qualified professionals currently.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Cloud Computing</div>
+        <div class="spec-subtitle">AWS/Azure/GCP. The infrastructure layer of everything. $600B+ market growing at 17% CAGR.</div>
+      </div>
+      <div class="spec-score-badge score-s">88/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-high" style="width:92%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-high" style="width:82%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-high" style="width:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-high" style="width:93%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-high" style="width:80%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:72%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">AWS Solutions Architect</span>
+      <span class="tag tag-cert">Azure Administrator AZ-104</span>
+      <span class="tag tag-cert">Google ACE</span>
+      <span class="tag tag-tool">Terraform</span>
+      <span class="tag tag-tool">Docker</span>
+      <span class="tag tag-tool">Kubernetes basics</span>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.87rem; color: var(--text3);">Cloud is now table stakes. Broadening digital access is the most transformative trend in WEF 2025. Every DE, AI, security, and analytics role requires cloud skills. Strong entry-level internship pipeline via AWS/Azure/Google cloud programs. Best combined with security or data engineering to maximize value.</p>
+  </div>
+
+  <!-- TIER A -->
+  <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; margin: 2rem 0 0.6rem; text-transform: uppercase;">A Tier — Excellent, slight caveats</div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Cybersecurity</div>
+        <div class="spec-subtitle">32% job growth projected. 4.8M global workforce gap. The most reliable employment floor in tech.</div>
+      </div>
+      <div class="spec-score-badge score-a">87/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-high" style="width:93%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-high" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-high" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-med" style="width:70%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-med" style="width:65%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-low" style="width:80%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">CompTIA Security+</span>
+      <span class="tag tag-cert">CompTIA CySA+</span>
+      <span class="tag tag-cert">ISC2 CC (free)</span>
+      <span class="tag tag-cert">CEH (later)</span>
+      <span class="tag tag-tool">Wireshark</span>
+      <span class="tag tag-tool">Splunk</span>
+      <span class="tag tag-tool">Linux</span>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.87rem; color: var(--text3);">BLS projects 29% growth in information security analyst jobs 2024–2034. WEF ranks cybersecurity as the #2 fastest-growing skill category globally. Entry-level median in US: $124,910. The caveat: depth is required — surface-level GRC without technical skills is becoming commoditized. MIS excels in the GRC/management layer; pair with technical security lab work.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">AI Product Management</div>
+        <div class="spec-subtitle">The highest-leverage role at the intersection of technology and business strategy.</div>
+      </div>
+      <div class="spec-score-badge score-a">85/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-high" style="width:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-high" style="width:92%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-high" style="width:94%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-high" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-med" style="width:60%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:65%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">AIPM (AI Product Manager)</span>
+      <span class="tag tag-cert">PSPO (Scrum.org)</span>
+      <span class="tag tag-tool">Figma</span>
+      <span class="tag tag-tool">Jira</span>
+      <span class="tag tag-tool">SQL</span>
+      <span class="tag tag-tool">Prompt Engineering</span>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.87rem; color: var(--text3);">AI PMs are not displaced by AI — they direct it. The role requires business judgment, user empathy, technical literacy, and stakeholder management — a uniquely human combination. Salary ceiling: $200K+ at senior levels in global tech. The path requires building product thinking through side projects; hardest skill to fake.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Data Analytics / Business Intelligence</div>
+        <div class="spec-subtitle">34% job growth for data scientists projected through 2034. Evolving fast with AI tools.</div>
+      </div>
+      <div class="spec-score-badge score-a">82/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-high" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-med" style="width:65%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-med" style="width:78%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-high" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-high" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:55%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">Google Data Analytics (Coursera)</span>
+      <span class="tag tag-cert">Microsoft PL-300 (Power BI)</span>
+      <span class="tag tag-cert">Tableau Desktop Specialist</span>
+      <span class="tag tag-tool">SQL</span>
+      <span class="tag tag-tool">Python (Pandas)</span>
+      <span class="tag tag-tool">Power BI</span>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.87rem; color: var(--text3);">Important caveat: pure BI reporting is partially automatable. To score high here, combine with data engineering (build the pipelines you analyze), AI tools (automate the reporting layer yourself), and business storytelling. The AI safety score drops to 45 if you only know dashboards. Pair with strategic business communication to stay valuable.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">GRC (Governance, Risk &amp; Compliance)</div>
+        <div class="spec-subtitle">Regulation drives permanent demand. EU AI Act, GDPR, and NIS2 create structural need.</div>
+      </div>
+      <div class="spec-score-badge score-a">80/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-high" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-high" style="width:80%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-med" style="width:75%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-med" style="width:72%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-med" style="width:60%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:50%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">CISA (ISACA)</span>
+      <span class="tag tag-cert">CRISC</span>
+      <span class="tag tag-cert">ISO 27001 Lead Implementer</span>
+      <span class="tag tag-tool">ServiceNow GRC</span>
+      <span class="tag tag-tool">Archer</span>
+    </div>
+  </div>
+
+  <!-- TIER B -->
+  <div style="font-family: var(--font-mono); font-size: 12px; color: var(--blue); letter-spacing: 0.1em; margin: 2rem 0 0.6rem; text-transform: uppercase;">B Tier — Solid, but needs strategic augmentation</div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Digital Transformation Consulting</div>
+        <div class="spec-subtitle">The Big 4 and consulting firms. Strong salary ceiling, but commoditizing at junior levels.</div>
+      </div>
+      <div class="spec-score-badge score-b">76/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-med" style="width:78%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-med" style="width:68%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-high" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-med" style="width:55%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-high" style="width:82%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:60%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">PMP</span>
+      <span class="tag tag-cert">PRINCE2</span>
+      <span class="tag tag-tool">PowerPoint (advanced)</span>
+      <span class="tag tag-tool">Process modeling</span>
+      <span class="tag tag-tool">BPMN</span>
+    </div>
+    <p style="margin-top: 0.75rem; font-size: 0.87rem; color: var(--text3);">Best entry point is through Big 4 (Deloitte, PwC, Accenture). Junior consulting work (slide-making, data gathering) is vulnerable to AI. Medium-term safe if you develop deep domain expertise and client relationship skills. Strategy: use consulting as a launchpad, not a destination.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">FinTech Systems</div>
+        <div class="spec-subtitle">Payments, blockchain infrastructure, open banking. Niche but high-paying.</div>
+      </div>
+      <div class="spec-score-badge score-b">75/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-med" style="width:80%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-med" style="width:70%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-high" style="width:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-med" style="width:70%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-med" style="width:60%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:68%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">CFA Level 1 (optional)</span>
+      <span class="tag tag-tool">SQL</span>
+      <span class="tag tag-tool">Python</span>
+      <span class="tag tag-tool">API integration</span>
+      <span class="tag tag-tool">Blockchain basics</span>
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Supply Chain Analytics</div>
+        <div class="spec-subtitle">Post-pandemic demand surge. Operational analytics married to AI optimization.</div>
+      </div>
+      <div class="spec-score-badge score-b">73/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-med" style="width:78%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-med" style="width:62%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary (global)</div><div class="bar-track"><div class="bar-fill bar-med" style="width:72%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Remote Work</div><div class="bar-track"><div class="bar-fill bar-med" style="width:60%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-high" style="width:78%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Difficulty</div><div class="bar-track"><div class="bar-fill bar-med" style="width:55%"></div></div></div>
+    </div>
+    <div class="spec-tags">
+      <span class="tag tag-cert">APICS CSCP</span>
+      <span class="tag tag-tool">SAP S/4HANA</span>
+      <span class="tag tag-tool">Python</span>
+      <span class="tag tag-tool">Power BI</span>
+    </div>
+  </div>
+
+  <!-- TIER C -->
+  <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text3); letter-spacing: 0.1em; margin: 2rem 0 0.6rem; text-transform: uppercase;">C Tier — Declining or highly commoditized</div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Business Analysis</div>
+        <div class="spec-subtitle">Core AI exposure risk. Many BA tasks (requirements docs, process maps) increasingly AI-assisted.</div>
+      </div>
+      <div class="spec-score-badge score-c">68/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-med" style="width:65%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-low" style="width:45%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary</div><div class="bar-track"><div class="bar-fill bar-med" style="width:62%"></div></div></div>
+    </div>
+    <p style="font-size: 0.87rem; color: var(--text3); margin-top: 0.5rem;">Best strategy: use BA as a stepping stone to product management or consulting, not a terminal destination. A BA with SQL, Jira, and AI tools is 3x more competitive.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">ERP / SAP Consulting</div>
+        <div class="spec-subtitle">Stable but aging. Good income, low excitement. SAP S/4HANA migration wave through 2030 sustains it.</div>
+      </div>
+      <div class="spec-score-badge score-c">67/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-med" style="width:70%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-med" style="width:58%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary</div><div class="bar-track"><div class="bar-fill bar-med" style="width:73%"></div></div></div>
+    </div>
+    <p style="font-size: 0.87rem; color: var(--text3); margin-top: 0.5rem;">SAP S/4HANA migration keeps consultants employed through 2027-2028. After that, AI-native ERP systems start changing the equation. Good backup plan or short-term income, not a 2030+ strategy by itself.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">IT Audit</div>
+        <div class="spec-subtitle">Regulation guarantees demand. But increasingly automated. Best as a specialization within GRC.</div>
+      </div>
+      <div class="spec-score-badge score-c">65/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-med" style="width:67%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-med" style="width:55%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Salary</div><div class="bar-track"><div class="bar-fill bar-med" style="width:65%"></div></div></div>
+    </div>
+    <p style="font-size: 0.87rem; color: var(--text3); margin-top: 0.5rem;">Audit automation tools (Workiva, AuditBoard) are reducing entry-level audit volume. CISA certification adds value but the path is slower. Better to enter via GRC and expand into audit.</p>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-header">
+      <div class="spec-title-area">
+        <div class="spec-name">Product Management (general)</div>
+        <div class="spec-subtitle">High ceiling, extremely competitive entry. Requires portfolio and product experience few students have.</div>
+      </div>
+      <div class="spec-score-badge score-c">70/100</div>
+    </div>
+    <div class="spec-bars">
+      <div class="bar-row"><div class="bar-label">Demand 2030</div><div class="bar-track"><div class="bar-fill bar-med" style="width:82%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">AI Safety</div><div class="bar-track"><div class="bar-fill bar-high" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label">Internship Access</div><div class="bar-track"><div class="bar-fill bar-low" style="width:38%"></div></div></div>
+    </div>
+    <p style="font-size: 0.87rem; color: var(--text3); margin-top: 0.5rem;">PM roles have extreme competition and most companies won't hire an APM without tech or consulting experience. Path: get a data or consulting internship first, then pivot to PM in Year 2-3 of career. Better positioned as AI PM specifically.</p>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section id="part3">
+  <div class="section-label">Part 3</div>
+  <h2>The Best Path: One Specialization + One Combination</h2>
+
+  <div class="winner-card">
+    <div class="winner-label">Best Single Specialization</div>
+    <div class="winner-title">Data Engineering</div>
+    <div class="winner-meta">
+      <span class="meta-pill pill-green">AI-resilient</span>
+      <span class="meta-pill pill-amber">Top global salary</span>
+      <span class="meta-pill pill-blue">Remote-first roles</span>
+      <span class="meta-pill pill-purple">MIS natural fit</span>
+    </div>
+    <p style="font-size: 0.95rem;">Here is the argument: <strong>every AI system in the world runs on clean, reliable data pipelines.</strong> Without data engineering, there is no AI. Data engineers build and maintain the infrastructure — cloud data warehouses, ETL/ELT pipelines, stream processing systems — that every analyst, data scientist, and AI model depends on. CompTIA forecasts 414% growth for data roles by 2035. The WEF lists big data specialists among the top fastest-growing roles globally.</p>
+    <p style="font-size: 0.95rem;">More specifically to MIS: data engineering requires both technical depth (Python, SQL, Spark, cloud platforms) and business domain knowledge — understanding what data is needed, why, and how it flows through an organization. This is where CS graduates often fail. They can build the pipeline but don't understand the business context for why the data matters. <strong>MIS graduates who develop genuine DE skills are exceptionally rare and disproportionately well-compensated.</strong></p>
+    <p style="font-size: 0.95rem;">Global salary range: $100K–$180K USD. In the EU (Germany, Netherlands, Nordics), entry-level data engineers earn €55K–€75K. Remote work is standard. The market is global — a Turkish DE working remotely for a US company is not unusual in 2026. AI replacement risk is low because DE requires contextual judgment, architectural decisions, debugging complex distributed systems, and deep organizational knowledge.</p>
+  </div>
+
+  <div class="winner-card" style="background: linear-gradient(135deg, rgba(93,202,165,0.07), rgba(175,145,232,0.05)); border-color: rgba(93,202,165,0.2);">
+    <div class="winner-label" style="color: var(--accent2);">Best Hybrid Combination</div>
+    <div class="winner-title">Data Engineering + AI Governance</div>
+    <div class="winner-meta">
+      <span class="meta-pill pill-green">Maximum AI resilience</span>
+      <span class="meta-pill pill-amber">Extremely rare combo</span>
+      <span class="meta-pill pill-blue">EU regulatory demand</span>
+      <span class="meta-pill pill-purple">$150K+ ceiling</span>
+    </div>
+    <p style="font-size: 0.95rem;">This combination creates a career moat that almost nobody else has. Here is why it works: <strong>organizations deploying AI need two things simultaneously — clean data infrastructure and responsible AI governance.</strong> These two problems are deeply connected. AI governance requires understanding data lineage, model training data quality, bias in datasets, and infrastructure-level controls. Data engineers who understand AI governance can implement governance at the pipeline level — where it actually matters.</p>
+    <p style="font-size: 0.95rem;">The EU AI Act entered enforcement phase in 2024-2025. GDPR is 7 years mature. ISO 42001 (AI Management Systems) is being widely adopted. Every organization deploying AI in the EU needs professionals who understand both the technical data infrastructure AND the regulatory compliance requirements. This is an extremely rare profile. Most data engineers don't understand governance; most compliance people don't understand data engineering.</p>
+    <p style="font-size: 0.95rem;"><strong>Your specific positioning:</strong> "AI Data Infrastructure and Governance Specialist." You build pipelines and you ensure they comply with EU AI Act, GDPR, and internal AI policies. This is a role that large enterprises are actively trying to hire for and failing to find qualified candidates. Target: Deloitte, Accenture, Big Tech EU offices, financial institutions, and healthcare organizations — all of which face heavy AI regulation.</p>
+  </div>
+</section>
+
+<!-- PART 4 -->
+<section id="part4">
+  <div class="section-label">Part 4</div>
+  <h2>Internship Strategy</h2>
+  <p class="section-intro">A semester-by-semester roadmap from zero to hired — plus honest rankings of which employers are actually realistic for MIS students from Turkey.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">Y1</div>
+      <div class="tl-content">
+        <div class="tl-year">Year 1 — Foundations &amp; Signal Building</div>
+        <div class="tl-title">Establish technical credibility before anyone cares about your resume</div>
+        <div class="tl-items">
+          <span class="tl-tag">SQL mastery</span>
+          <span class="tl-tag">Python basics (Pandas)</span>
+          <span class="tl-tag">Excel advanced</span>
+          <span class="tl-tag">Git &amp; GitHub</span>
+          <span class="tl-tag">Linux basics</span>
+        </div>
+        <p class="tl-text"><strong>Skills:</strong> SQL (go beyond SELECT — window functions, CTEs, subqueries), Python fundamentals (data structures, pandas, Jupyter), Excel (pivot tables, Power Query, XLOOKUP). These are non-negotiable gates. <br><br><strong>Projects:</strong> Build 2 data projects and put them on GitHub. Analyze a public dataset (Kaggle or government open data). Create a simple Power BI dashboard from it. Document everything. <br><br><strong>Certifications:</strong> Google Data Analytics (Coursera) — free with audit, includes Python and SQL. IBM Data Analyst (Coursera). Don't pay for expensive certs yet. <br><br><strong>Networking:</strong> Create LinkedIn. Connect with MIS alumni from GTU. Join Discord communities (dbt community, data engineering communities). Start following data leaders. <br><br><strong>Internship target:</strong> Turkish companies (Getir, Trendyol, Migros, Arçelik, Turkish banks). Lower bar, valuable first experience, Turkish language helps.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">Y2</div>
+      <div class="tl-content">
+        <div class="tl-year">Year 2 — Specialization &amp; First Internship</div>
+        <div class="tl-title">Go deep on data engineering fundamentals, get your first real internship</div>
+        <div class="tl-items">
+          <span class="tl-tag">AWS Cloud Practitioner</span>
+          <span class="tl-tag">dbt fundamentals</span>
+          <span class="tl-tag">Airflow basics</span>
+          <span class="tl-tag">Docker intro</span>
+          <span class="tl-tag">Snowflake/BigQuery</span>
+        </div>
+        <p class="tl-text"><strong>Skills:</strong> Cloud fundamentals (AWS or Azure — pick one, go deep), data pipeline tools (dbt, Airflow basics), SQL at advanced level (query optimization, data modeling), Python intermediate (APIs, web scraping, automation). Add: basic cybersecurity awareness (you'll use this for AI governance positioning). <br><br><strong>Certifications:</strong> AWS Cloud Practitioner (under $150, highly credible), dbt Fundamentals (free), Google Data Analytics Professional. <br><br><strong>Projects:</strong> Build an end-to-end data pipeline — pull data from a public API → store in cloud → transform with dbt → visualize in Power BI. Document on GitHub and write a Medium post about it. <br><br><strong>Internship target:</strong> Turkish tech companies (Trendyol, Hepsiburada, Vodafone Turkey, Turkcell, Siemens Turkey, Bosch Turkey), SAP Turkey. These are realistic for Year 2 with a solid portfolio. Apply via LinkedIn, company career portals, and GTU career center. <br><br><strong>Networking:</strong> Attend local tech meetups (Istanbul Data meetups), contribute to open source (dbt, Apache projects), comment thoughtfully on LinkedIn posts by data leaders.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">Y3</div>
+      <div class="tl-content">
+        <div class="tl-year">Year 3 — Serious Internships &amp; EU Exposure</div>
+        <div class="tl-title">Target European companies, Big 4, and global tech. Your portfolio is your application.</div>
+        <div class="tl-items">
+          <span class="tl-tag">AWS Solutions Architect Assoc.</span>
+          <span class="tl-tag">Azure Data Engineer</span>
+          <span class="tl-tag">Security+ (optional)</span>
+          <span class="tl-tag">Spark basics</span>
+          <span class="tl-tag">AI tools &amp; LLM APIs</span>
+        </div>
+        <p class="tl-text"><strong>Skills:</strong> Advanced cloud (AWS Solutions Architect or Azure Data Engineer — choose based on where you want to work), Apache Spark fundamentals, Kubernetes basics (not deep, just conceptual), Python advanced (type hints, testing, OOP), AI governance frameworks (NIST AI RMF, EU AI Act basics), prompt engineering, API integration. <br><br><strong>Projects:</strong> Build something that combines DE + AI governance: e.g., a data lineage tracking system, a model monitoring pipeline, a GDPR-compliant data vault. Make it tangible and deploy it on cloud. Write a case study documenting the business problem and regulatory considerations. <br><br><strong>Certifications:</strong> AWS Solutions Architect Associate OR Azure Data Engineer DP-203. One serious cloud cert is required by Year 3. <br><br><strong>Internship targets:</strong> Deloitte Technology / Accenture / PwC Digital (Turkey or Europe divisions), SAP (internship programs in Germany), IBM Turkey, Siemens AG (Germany program), Deutsche Telekom/T-Systems, European startups via remote work. <br><br><strong>Networking:</strong> Apply via LinkedIn Easy Apply + direct outreach to MIS/data alumni. DAAD scholarship programs and Erasmus+ create EU exposure. Attend virtual events by AWS, Databricks, dbt.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">Y4</div>
+      <div class="tl-content">
+        <div class="tl-year">Year 4 — Graduate Role Positioning</div>
+        <div class="tl-title">Convert internship to offer, or land a targeted graduate program</div>
+        <div class="tl-items">
+          <span class="tl-tag">Advanced data engineering</span>
+          <span class="tl-tag">ISO 42001 awareness</span>
+          <span class="tl-tag">Stakeholder communication</span>
+          <span class="tl-tag">Consulting framing</span>
+          <span class="tl-tag">Job offer by Month 6</span>
+        </div>
+        <p class="tl-text"><strong>Focus shift:</strong> From learning to demonstrating. Polish your portfolio. Create a personal website. Get at least one certification at associate level (AWS SA or Azure DE). Prepare for behavioral interviews (STAR format). Practice system design questions tailored to data infrastructure. <br><br><strong>Strategy:</strong> Convert your Year 3 internship to a return offer — this is the highest-probability path to a job. If not possible, target graduate analyst programs at Big 4, IBM, SAP, or European tech companies. Glassdoor and Levels.fyi reveal salary data; use it in negotiations. <br><br><strong>EU / Remote positioning:</strong> With AWS SA + data engineering projects + AI governance knowledge, you are qualified for remote EU-based roles paying €45K–€65K entry-level. The Turkish salary market pays 3-5x less in TRY terms for equivalent roles. Global positioning is the long-term strategy.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Internship Target Rankings — How realistic for an MIS student from GTU?</h3>
+  <table class="intern-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Realism for MIS/GTU</th>
+        <th>Best approach</th>
+        <th>Role to target</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Turkish Tech (Trendyol, Getir, Hepsiburada)</strong></td>
+        <td><span class="realistic-badge r-very">Very Realistic</span></td>
+        <td>LinkedIn + career portal, Turkish language, start Y2</td>
+        <td>Data analyst intern, BI intern</td>
+      </tr>
+      <tr>
+        <td><strong>Siemens / Bosch Turkey</strong></td>
+        <td><span class="realistic-badge r-very">Very Realistic</span></td>
+        <td>Official internship programs, apply 6 months ahead</td>
+        <td>Digital solutions, IT intern, data intern</td>
+      </tr>
+      <tr>
+        <td><strong>SAP Turkey / SAP SE</strong></td>
+        <td><span class="realistic-badge r-very">Very Realistic</span></td>
+        <td>SAP internship portal, SAP Student Ambassador</td>
+        <td>SAP Data analytics, cloud intern</td>
+      </tr>
+      <tr>
+        <td><strong>Deloitte / PwC / Accenture Turkey</strong></td>
+        <td><span class="realistic-badge r-moderate">Moderate</span></td>
+        <td>Campus recruitment + LinkedIn, needs strong portfolio</td>
+        <td>Technology consulting, data analytics</td>
+      </tr>
+      <tr>
+        <td><strong>IBM Turkey / IBM Europe</strong></td>
+        <td><span class="realistic-badge r-moderate">Moderate</span></td>
+        <td>IBM Talent Network, strong for cloud/AI track</td>
+        <td>Data engineer, cloud associate</td>
+      </tr>
+      <tr>
+        <td><strong>European Startups (remote)</strong></td>
+        <td><span class="realistic-badge r-moderate">Moderate</span></td>
+        <td>LinkedIn, AngelList, Wellfound — remote roles realistic Y3+</td>
+        <td>Data engineer, analytics, AI intern</td>
+      </tr>
+      <tr>
+        <td><strong>Siemens AG / Bosch Germany</strong></td>
+        <td><span class="realistic-badge r-moderate">Moderate</span></td>
+        <td>German language helps; Erasmus+ exchange creates connections</td>
+        <td>IT intern, digitalization intern</td>
+      </tr>
+      <tr>
+        <td><strong>Microsoft</strong></td>
+        <td><span class="realistic-badge r-hard">Hard</span></td>
+        <td>Microsoft Learn Student Ambassador → internship pipeline is real</td>
+        <td>MSFT Explore, data analyst intern</td>
+      </tr>
+      <tr>
+        <td><strong>FAANG (Google, Meta, Amazon)</strong></td>
+        <td><span class="realistic-badge r-hard">Hard</span></td>
+        <td>Amazon most accessible (AWS internship track), needs exceptional portfolio + LeetCode prep</td>
+        <td>Data analyst, cloud support engineer</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top: 1.5rem;">
+    <strong>Honest note on FAANG:</strong> It is possible — not probable — for GTU MIS students without CS backgrounds to land FAANG internships. Amazon is the most accessible entry point via AWS internships. Your energy is better spent building a strong portfolio and targeting IBM, Big 4, SAP, and EU companies first. A strong EU internship at 22 beats a rejected FAANG application that consumed 6 months of preparation time.
+  </div>
+</section>
+
+<!-- PART 5 -->
+<section id="part5">
+  <div class="section-label">Part 5</div>
+  <h2>Skills Roadmap — Beginner to Advanced</h2>
+  <p class="section-intro">Every skill listed is ranked by importance, with honest notes on what to prioritize. Time is finite — these rankings reflect actual market signals, not aspirational lists.</p>
+
+  <div class="skill-section">
+    <div class="skill-cat">Technical Skills</div>
+    <div class="skill-row">
+      <div class="skill-name">SQL</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">Every data role. Window functions, CTEs, query optimization. Do not stop at SELECT. Use: Mode Analytics, StrataScratch for practice.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Python (Data)</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">Pandas, APIs, automation, ETL scripting. Not ML — just data manipulation and pipeline code. Learn via fast.ai + real projects.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Cloud (AWS or Azure)</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">Pick ONE. AWS has larger market share; Azure dominates enterprise. Start with Cloud Practitioner, advance to Solutions Architect (AWS) or DP-203 (Azure).</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">dbt (data build tool)</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">The standard tool for data transformation in modern data stacks. Free certification. Massive signal for DE roles. Most students don't know it — easy differentiator.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Power BI</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Microsoft standard for BI. PL-300 certification is valued by enterprises. Combine with SQL not just drag-and-drop.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Git / GitHub</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Non-negotiable professional tool. Your GitHub IS your portfolio. Every project goes here. Learn: branching, PRs, markdown documentation.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Linux / Bash</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Cloud work requires Linux comfort. File management, bash scripting, cron jobs, SSH. OverTheWire Bandit is a free gamified introduction.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Docker / Containers</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Conceptual understanding minimum; basic usage for Year 3+. Every data pipeline uses containers. No need for Kubernetes depth yet.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Apache Airflow</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Workflow orchestration — the standard for production data pipelines. Astronomer's free certification covers it. Projects using Airflow stand out.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">AI Governance Frameworks</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">NIST AI RMF, EU AI Act structure, ISO 42001. This is not coding — it's policy literacy. Extremely rare in technical profiles. Read official EU AI Act documentation.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Prompt Engineering</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Not a career unto itself, but a force multiplier on everything. Learn RAG, chain-of-thought, structured outputs. Anthropic and OpenAI docs are the best free resource.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Tableau</div>
+      <div class="skill-importance imp-medium">Medium</div>
+      <div class="skill-note">Good for portfolio visuals. Power BI is more enterprise-common. Learn both at surface level, go deep on one.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Excel (Advanced)</div>
+      <div class="skill-importance imp-medium">Medium</div>
+      <div class="skill-note">Power Query, Power Pivot, dynamic arrays. Every company still uses it. Not a career differentiator but a hygiene requirement.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Cybersecurity Basics</div>
+      <div class="skill-importance imp-medium">Medium</div>
+      <div class="skill-note">CompTIA Security+ baseline. Especially valuable if pursuing AI Governance. TryHackMe free tier provides hands-on learning.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">ERP / SAP basics</div>
+      <div class="skill-importance imp-medium">Medium</div>
+      <div class="skill-note">SAP Learning Hub free tier. Knowing SAP S/4HANA navigation opens Siemens/Bosch/SAP consultant internship doors. Not deep expertise needed early.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">API Integration</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">REST APIs, authentication, JSON parsing in Python. Every modern data pipeline is API-based. Learn via building real projects (Spotify API, OpenWeather, etc.).</div>
+    </div>
+  </div>
+
+  <div class="skill-section">
+    <div class="skill-cat">Business &amp; Consulting Skills</div>
+    <div class="skill-row">
+      <div class="skill-name">Stakeholder Communication</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">Translating technical findings into business language. Practice: present every project as if explaining to a CEO. Take business writing seriously. This is your moat vs CS graduates.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Business Analysis</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Requirements gathering, process mapping, use case documentation. BABOK framework. Practice via case competitions and consulting mock projects.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Product Thinking</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">User problems first, solutions second. Read "Inspired" by Marty Cagan. Build something small and ship it. This is not teachable in class — you learn it by doing.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Project Management</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Agile/Scrum fluency is table stakes. PMP is overkill at student level — instead, use Jira/Trello in your own projects and document it. Google Project Management cert is free and credible.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Process Mapping (BPMN)</div>
+      <div class="skill-importance imp-medium">Medium</div>
+      <div class="skill-note">Lucidchart, draw.io, Visio. Used in consulting, BA, ERP roles. Not complex — practice by documenting processes you observe.</div>
+    </div>
+  </div>
+
+  <div class="skill-section">
+    <div class="skill-cat">Human / Durable Skills — Why they matter more than ever</div>
+    <div class="skill-row">
+      <div class="skill-name">Analytical Thinking</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">WEF: the #1 skill employers demand in 2025. Develop it by working through real problems, not just coursework. Practice structured thinking: MECE, first principles, decision trees.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Adaptability</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">The fastest-changing workplace in history requires genuine comfort with learning new tools. Demonstrate it by having actually changed tools mid-career (Python after Excel, cloud after on-prem).</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Systems Thinking</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Understanding how parts interact across a whole system. Critical for DE, governance, and consulting. Read "Thinking in Systems" by Donella Meadows.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">Curiosity &amp; Self-direction</div>
+      <div class="skill-importance imp-high">High</div>
+      <div class="skill-note">Employers increasingly value people who teach themselves. Demonstrate it: build projects nobody assigned, write about what you learned, engage in communities. This is visible and rare.</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-name">English (Professional)</div>
+      <div class="skill-importance imp-critical">Critical</div>
+      <div class="skill-note">For global positions, EU companies, and remote work. Non-negotiable. Write on LinkedIn in English. Consume all technical content in English. Professional C1+ is a prerequisite for anything international.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>How to demonstrate human skills to employers:</strong> Write LinkedIn posts explaining projects (shows communication). Contribute to open source communities (shows collaboration and initiative). Document your decision-making process in README files (shows analytical thinking). Show iteration in GitHub commit history — messy problem-solving visible in version control is authentic. Build something for a real user and get feedback (shows user empathy and product thinking).
+  </div>
+</section>
+
+<!-- PART 6 -->
+<section id="part6">
+  <div class="section-label">Part 6</div>
+  <h2>The Top 1% MIS Portfolio</h2>
+  <p class="section-intro">Most MIS students graduate with zero portfolio. A student with even 3 strong projects is in the top 20%. Here is what the top 1% looks like.</p>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="p-icon">🔧</div>
+      <div class="p-title">End-to-End Data Pipeline</div>
+      <ul class="p-items">
+        <li>Public API source (Spotify, Open Data)</li>
+        <li>Python ingestion script</li>
+        <li>Cloud storage (S3 or GCS)</li>
+        <li>dbt transformation layer</li>
+        <li>Power BI / Metabase dashboard</li>
+        <li>README with architecture diagram</li>
+        <li>GitHub CI/CD pipeline (bonus)</li>
+      </ul>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-icon">📊</div>
+      <div class="p-title">Business Intelligence Case Study</div>
+      <ul class="p-items">
+        <li>Real business problem framing</li>
+        <li>Data sourcing and cleaning documented</li>
+        <li>Executive-level dashboard (Power BI)</li>
+        <li>Written business insights document</li>
+        <li>PDF + GitHub + short video walkthrough</li>
+        <li>Simulate a real company context</li>
+      </ul>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-icon">🛡️</div>
+      <div class="p-title">AI Governance / Security Project</div>
+      <ul class="p-items">
+        <li>GDPR compliance audit on a dataset</li>
+        <li>AI bias detection analysis</li>
+        <li>Or: NIST AI RMF applied to a use case</li>
+        <li>Written policy document output</li>
+        <li>Demonstrates regulatory literacy</li>
+        <li>Very rare in student portfolios</li>
+      </ul>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-icon">🤖</div>
+      <div class="p-title">AI-Augmented Business Tool</div>
+      <ul class="p-items">
+        <li>LLM API integration (OpenAI/Anthropic)</li>
+        <li>Practical business problem solving</li>
+        <li>E.g.: automated report generator</li>
+        <li>Or: RAG system over company docs</li>
+        <li>Deployed (Streamlit/HuggingFace Spaces)</li>
+        <li>Shows you build with AI, not just talk about it</li>
+      </ul>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-icon">📝</div>
+      <div class="p-title">Written Analysis / Case Studies</div>
+      <ul class="p-items">
+        <li>2-3 Medium/LinkedIn articles</li>
+        <li>Technical topic explained for business audience</li>
+        <li>E.g.: "How EU AI Act changes data pipelines"</li>
+        <li>Demonstrates cross-domain communication</li>
+        <li>Searchable and builds personal brand</li>
+      </ul>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-icon">🌐</div>
+      <div class="p-title">Personal Website (Simple)</div>
+      <ul class="p-items">
+        <li>yourname.github.io (free GitHub Pages)</li>
+        <li>Project showcases with live links</li>
+        <li>Certifications listed with dates</li>
+        <li>Professional photo, brief bio</li>
+        <li>LinkedIn + GitHub links prominent</li>
+        <li>Takes 2 hours to build — no excuses</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 1.5rem;">
+    <strong>The top 1% differentiator:</strong> Every project has a clear business problem statement at the top of the README. "This pipeline solves X business problem for Y type of organization, which was costing Z." Employers hiring for MIS roles don't want to see code for code's sake — they want to see that you understand why you built it.
+  </div>
+</section>
+
+<!-- PART 7 -->
+<section id="part7">
+  <div class="section-label">Part 7</div>
+  <h2>24-Month Execution Plan</h2>
+  <p class="section-intro">Month-by-month roadmap. Optimized for: strong internship before graduation, high-paying first job, long-term relevance through 2030+. Assumes you are starting from close to zero.</p>
+
+  <table class="month-table">
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th>Phase</th>
+        <th>Skills / Learning</th>
+        <th>Project / Build</th>
+        <th>Cert / Milestone</th>
+        <th>Networking / Apply</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="month-num">M1</td>
+        <td class="phase-q1">Foundations</td>
+        <td>SQL fundamentals (Mode Analytics, W3Schools), Git basics, Linux command line</td>
+        <td>Set up GitHub profile. First repo with README.</td>
+        <td>—</td>
+        <td>Create LinkedIn. Set profile picture, summary. Connect with 20 MIS alumni.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M2</td>
+        <td class="phase-q1">Foundations</td>
+        <td>SQL intermediate (joins, aggregations, window functions). Python: variables, loops, functions.</td>
+        <td>SQL analysis of a Kaggle dataset. Push to GitHub with README.</td>
+        <td>Start Google Data Analytics (Coursera audit)</td>
+        <td>Follow 30 data professionals on LinkedIn. Engage with posts.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M3</td>
+        <td class="phase-q1">Foundations</td>
+        <td>Python Pandas: DataFrames, cleaning, merging. Excel Power Query.</td>
+        <td>Data cleaning project: messy CSV → clean dataset with documented decisions.</td>
+        <td>Complete Google Data Analytics Course 1-3</td>
+        <td>Join dbt Community Slack. Introduce yourself.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M4</td>
+        <td class="phase-q1">Foundations</td>
+        <td>Power BI: data modeling, DAX basics, report design. Python: APIs (requests library).</td>
+        <td>First Power BI dashboard from your SQL/Pandas project. Share on LinkedIn.</td>
+        <td>Microsoft PL-300 prep begins (free Microsoft Learn)</td>
+        <td>Post your dashboard on LinkedIn with explanation. Watch engagement.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M5</td>
+        <td class="phase-q1">Foundations</td>
+        <td>Cloud fundamentals: AWS or Azure (choose). Start with AWS Cloud Practitioner prep.</td>
+        <td>Deploy a simple S3 bucket + AWS Lambda function. Document it.</td>
+        <td>AWS Cloud Practitioner exam ($100 — worth it)</td>
+        <td>Apply to 3 Turkish company internships (Trendyol, Hepsiburada). Positions for summer.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M6</td>
+        <td class="phase-q1">Foundations</td>
+        <td>dbt fundamentals (free Fundamentals course). Data modeling concepts (star schema, Kimball).</td>
+        <td>Build a dbt project on top of your existing data pipeline. Add tests and documentation.</td>
+        <td>dbt Fundamentals Certificate (free)</td>
+        <td>Apply to 5 more internships. Write first LinkedIn article about your dbt project.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M7</td>
+        <td class="phase-q2">Build Depth</td>
+        <td>Apache Airflow basics (Astronomer tutorials). Docker intro. Python: classes, testing.</td>
+        <td>Build your first Airflow DAG for a scheduled data pipeline. Dockerize it.</td>
+        <td>Astronomer Airflow Fundamentals (free)</td>
+        <td>Secure first internship or project (even unpaid 3-month role counts). Begin networking with European contacts.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M8</td>
+        <td class="phase-q2">Build Depth</td>
+        <td>Snowflake or BigQuery: cloud data warehouse concepts. SQL at Snowflake level.</td>
+        <td>End-to-end pipeline: API → S3 → Snowflake → dbt → Power BI. Document fully.</td>
+        <td>Snowflake SnowPro Core prep</td>
+        <td>Attend one tech meetup (Istanbul or virtual). Connect with 3 people you meet.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M9</td>
+        <td class="phase-q2">Build Depth</td>
+        <td>AI governance introduction: read EU AI Act summary, NIST AI RMF, ISO 42001 overview.</td>
+        <td>Write a 1500-word Medium article on "What EU AI Act means for data engineers." Publish.</td>
+        <td>—</td>
+        <td>Share article on LinkedIn. Tag EU AI Act. Start connecting with compliance + data professionals.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M10</td>
+        <td class="phase-q2">Build Depth</td>
+        <td>Python advanced: type hints, testing (pytest), packaging. Bash scripting for automation.</td>
+        <td>Refactor your main pipeline project with proper testing, logging, and documentation. Make it production-quality.</td>
+        <td>AWS Solutions Architect Associate prep begins</td>
+        <td>Apply to Deloitte / PwC digital summer programs. Research SAP internship programs.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M11</td>
+        <td class="phase-q2">Build Depth</td>
+        <td>Security fundamentals: CompTIA Security+ concepts. TryHackMe beginner paths. GDPR deep dive.</td>
+        <td>GDPR compliance audit project: analyze a dataset for PII exposure, document remediation steps.</td>
+        <td>ISC2 CC (free, 1M candidate program)</td>
+        <td>Apply to IBM Turkey, Siemens Turkey. Network with their LinkedIn recruiters directly.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M12</td>
+        <td class="phase-q2">Build Depth</td>
+        <td>Prompt engineering: structured outputs, RAG, chain-of-thought. OpenAI/Anthropic API basics.</td>
+        <td>Build a simple RAG system — query your own dataset with a language model. Deploy on Streamlit.</td>
+        <td>AWS Solutions Architect Associate (exam)</td>
+        <td>Review year 1 portfolio. Polish GitHub. Update LinkedIn. Apply to 10 summer internships.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M13</td>
+        <td class="phase-q3">Specialize</td>
+        <td>Advanced cloud: AWS data services (Glue, Athena, Redshift) or Azure Data Factory + Synapse.</td>
+        <td>Build a cloud-native data platform using AWS/Azure native services. Compare to your open-source stack.</td>
+        <td>Azure Data Engineer DP-203 prep (if Azure track)</td>
+        <td>Apply to SAP internship portal. Contact SAP Student Ambassador program.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M14</td>
+        <td class="phase-q3">Specialize</td>
+        <td>Streaming data: Apache Kafka basics, event-driven architectures. Spark intro.</td>
+        <td>Add a streaming component to your pipeline (Kafka or AWS Kinesis). Write architecture doc.</td>
+        <td>—</td>
+        <td>Target European startups via LinkedIn. Apply to 5 remote data engineering positions for summer.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M15</td>
+        <td class="phase-q3">Specialize</td>
+        <td>AI governance deep dive: EU AI Act Article by Article, AI risk tiers, conformity assessments.</td>
+        <td>Create an AI risk assessment template for a hypothetical AI system. Model it on NIST AI RMF. Publish as GitHub repo + PDF.</td>
+        <td>CIPP/E intro (IAPP student resources)</td>
+        <td>Write LinkedIn article on AI governance + data pipelines intersection. This is rare content.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M16</td>
+        <td class="phase-q3">Specialize</td>
+        <td>Data quality: Great Expectations, dbt tests, data contracts. SLA design.</td>
+        <td>Add data quality checks to your main pipeline. Write a "data contract" document like major companies use.</td>
+        <td>dbt Analytics Engineering cert (paid, worth it)</td>
+        <td>Active internship — focus on delivering real results. Aim for return offer conversation.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M17</td>
+        <td class="phase-q3">Specialize</td>
+        <td>Stakeholder communication: structured writing, executive summaries, dashboard storytelling.</td>
+        <td>Rewrite all project READMEs to lead with business impact. Create 1-page executive summaries for each project.</td>
+        <td>—</td>
+        <td>Request informational interviews with 3 data leaders via LinkedIn. Prepare 5 specific questions each.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M18</td>
+        <td class="phase-q3">Specialize</td>
+        <td>Kubernetes conceptual understanding, CI/CD (GitHub Actions). IaC basics (Terraform intro).</td>
+        <td>Add GitHub Actions CI pipeline to your main project. Automated tests run on push.</td>
+        <td>Hashicorp Terraform Associate (optional)</td>
+        <td>Graduate role research: target companies, roles, and salaries. Set job alert on LinkedIn.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M19</td>
+        <td class="phase-q4">Job Ready</td>
+        <td>System design for data: design a data platform for a hypothetical company. Practice whiteboarding.</td>
+        <td>Write a "Data Platform Architecture" document for a mid-size e-commerce company. Add to portfolio.</td>
+        <td>—</td>
+        <td>Begin applying for graduate roles (6-month lead time for EU companies). Update CV, cover letter template.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M20</td>
+        <td class="phase-q4">Job Ready</td>
+        <td>Interview prep: behavioral (STAR format), technical SQL/Python questions, system design.</td>
+        <td>Finalize personal website. Professional photo. Portfolio review with 1-2 professionals.</td>
+        <td>—</td>
+        <td>20 applications sent. Big 4, SAP, IBM, European companies. Use LinkedIn + direct email.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M21</td>
+        <td class="phase-q4">Job Ready</td>
+        <td>Domain deepening: pick finance, healthcare, or e-commerce and learn their data landscape.</td>
+        <td>Add a domain-specific project (e.g., financial data pipeline, healthcare de-identification).</td>
+        <td>—</td>
+        <td>Follow up on applications. Practice mock interviews with peers. Record yourself answering behavioral questions.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M22</td>
+        <td class="phase-q4">Job Ready</td>
+        <td>Salary negotiation research: Glassdoor, Levels.fyi, LinkedIn Salary. Know your market value.</td>
+        <td>—</td>
+        <td>—</td>
+        <td>Active interviews. Aim for 3+ simultaneous final rounds to create leverage in negotiation.</td>
+      </tr>
+      <tr>
+        <td class="month-num">M23–M24</td>
+        <td class="phase-q4">Offer &amp; Negotiate</td>
+        <td>Continued learning: follow up on any skill gaps identified during interviews.</td>
+        <td>Publish post-mortem of 24-month journey on LinkedIn. This demonstrates growth and builds network.</td>
+        <td>Target: 1 offer signed by M24</td>
+        <td>Negotiate. Counter-offer. Remote work, salary, professional development budget are negotiable. Don't accept first offer without at least one counter.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PART 8 -->
+<section id="part8">
+  <div class="section-label">Part 8</div>
+  <h2>The Brutal Assessment</h2>
+  <p class="section-intro">No padding. No politeness. The things most career guides won't tell you.</p>
+
+  <div class="brutal-grid">
+    <div class="brutal-card overrated">
+      <div class="brutal-head">🔴 Overrated specializations</div>
+      <div class="brutal-item">Business Analysis <span>— commoditizing fast, AI writes requirements docs now</span></div>
+      <div class="brutal-item">General IT Project Management <span>— PMP without delivery experience is decoration</span></div>
+      <div class="brutal-item">Standard BI Reporting <span>— automated by Copilot, Gemini in Google Data Studio</span></div>
+      <div class="brutal-item">Basic ERP Support <span>— SAP GUI work going to automated monitoring tools</span></div>
+      <div class="brutal-item">IT Audit alone <span>— becoming AI-assisted; standalone career narrowing</span></div>
+    </div>
+    <div class="brutal-card underrated">
+      <div class="brutal-head">🟢 Underrated specializations</div>
+      <div class="brutal-item">AI Governance <span>— almost nobody trained for this yet. 150% demand growth.</span></div>
+      <div class="brutal-item">Data Engineering <span>— most CS grads don't do it; most business grads can't. Gap exists.</span></div>
+      <div class="brutal-item">Cloud Security <span>— ISC2 identifies as #2 demand skill. Turkish market underserved.</span></div>
+      <div class="brutal-item">Data Contracts &amp; Quality <span>— boring-sounding, career-defining differentiator at senior level</span></div>
+      <div class="brutal-item">MLOps (adjacent) <span>— operating AI systems, not building them. Safer than model building.</span></div>
+    </div>
+    <div class="brutal-card worth">
+      <div class="brutal-head">💛 Certifications worth the money</div>
+      <div class="brutal-item">AWS Solutions Architect Associate <span>— opens doors globally, $150</span></div>
+      <div class="brutal-item">dbt Analytics Engineering <span>— niche but very strong signal in data roles</span></div>
+      <div class="brutal-item">Microsoft PL-300 Power BI <span>— enterprise standard, recognized in Turkey + EU</span></div>
+      <div class="brutal-item">CompTIA Security+ <span>— baseline that opens security conversations</span></div>
+      <div class="brutal-item">Google Data Analytics <span>— free to audit, legitimate name recognition</span></div>
+      <div class="brutal-item">ISC2 CC <span>— free for 1M candidates, cybersecurity entry credential</span></div>
+    </div>
+    <div class="brutal-card waste">
+      <div class="brutal-head">⬜ Resume decorations (low ROI)</div>
+      <div class="brutal-item">PMP without real project experience <span>— nobody believes it</span></div>
+      <div class="brutal-item">ITIL without IT service delivery context <span>— theory without practice</span></div>
+      <div class="brutal-item">Generic Udemy certificates <span>— completion badges, not credentials</span></div>
+      <div class="brutal-item">Six Sigma Green Belt early career <span>— manufacturing context, rarely transfers</span></div>
+      <div class="brutal-item">Dozens of LinkedIn Learning certs <span>— everybody has these now</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem;">
+    <h3>Skills most students waste time on</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>❌ Tableau Deep Specialization</h4>
+        <p>Tableau is being commoditized by Power BI (Microsoft's distribution advantage) and AI-native tools. Learn it at surface level only. Power BI + SQL is 2x more employable in enterprise contexts.</p>
+      </div>
+      <div class="card">
+        <h4>❌ Java / C++ for MIS</h4>
+        <p>Unless you want to be a software engineer (you don't, you'd study CS), these languages offer minimal MIS career benefit. Python + SQL is your entire technical language stack. Period.</p>
+      </div>
+      <div class="card">
+        <h4>❌ R (for most MIS students)</h4>
+        <p>R is a statistics-first language. Python has overtaken it in industry data engineering. Statistical modeling in R is niche; only pursue if going academic or into quantitative finance.</p>
+      </div>
+      <div class="card">
+        <h4>❌ Blockchain / Web3</h4>
+        <p>The enterprise blockchain wave never materialized at scale. NFT and crypto markets imploded. Some FinTech relevance remains, but it's not the career-defining skill it appeared to be in 2021-2022.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem;">
+    <h3>Skills that create disproportionate career returns</h3>
+    <div class="risk-grid">
+      <div class="risk-card risk-safe">
+        <div class="risk-title">10x Return Skills</div>
+        <ul class="risk-list">
+          <li>SQL at expert level (most people stop at intermediate)</li>
+          <li>Data pipeline architecture understanding</li>
+          <li>AI governance + technical background combo</li>
+          <li>English written communication (business context)</li>
+          <li>Cloud + one data tool (rare combo at student level)</li>
+        </ul>
+      </div>
+      <div class="risk-card risk-info">
+        <div class="risk-title">High Return (3-5x)</div>
+        <ul class="risk-list">
+          <li>dbt proficiency (rare, hired fast)</li>
+          <li>Deploying real projects publicly</li>
+          <li>Writing clearly about technical topics</li>
+          <li>Stakeholder management under uncertainty</li>
+          <li>Regulatory literacy (GDPR, EU AI Act)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="manifesto">
+    <div class="manifesto-head">"If I were an MIS student at Gebze Technical University in 2026 and wanted the strongest career position by 2030, this is exactly what I would do."</div>
+
+    <p>I would recognize that I have an unusual advantage: a degree designed for the gap between technology and business, in a world where that gap is the most expensive problem organizations face.</p>
+
+    <p>I would choose <strong>Data Engineering as my technical specialization</strong> and spend Year 1-2 becoming genuinely good at SQL, Python data scripting, dbt, and AWS or Azure. Not surface level. Actually good. I would build at least one real end-to-end pipeline and put it on GitHub with a README that explains the business problem it solves.</p>
+
+    <p>I would simultaneously build a second layer: <strong>AI Governance literacy</strong>. I would read the EU AI Act. I would understand the NIST AI RMF. I would write one article explaining how AI governance intersects with data engineering. This combination is so rare that it would make me one of the most differentiated early-career profiles in the Turkish market — and internationally.</p>
+
+    <div class="manifesto-action">Year 1: SQL + Python + dbt + AWS Cloud Practitioner + GitHub portfolio started</div>
+    <div class="manifesto-action">Year 2: First internship (Turkish tech company) + AWS SA Associate + end-to-end pipeline project published</div>
+    <div class="manifesto-action">Year 3: Serious internship (Big 4 / Siemens / SAP / EU startup) + AI governance article published + DP-203 or additional cloud cert</div>
+    <div class="manifesto-action">Year 4: Convert internship to offer or land graduate program at European company paying €50K+ entry salary</div>
+
+    <p>I would not chase FAANG in Year 1. I would not get 12 Udemy certificates. I would not do a PMP. I would not use this degree to become a generic business analyst who writes requirements documents that AI can now produce in 30 seconds.</p>
+
+    <p>I would recognize that by 2030, <strong>39% of current job skills will be obsolete</strong> (WEF 2025). The skills that survive will be the ones AI cannot yet replicate: architectural judgment, regulatory interpretation, organizational context, stakeholder trust, and systems-level thinking. I would deliberately build all of these alongside my technical skills.</p>
+
+    <p>Most importantly: <strong>I would start today, not when I feel ready</strong>. Every month of genuine skill-building in Year 1 compounds into competitive advantage by Year 4. The students who graduate with strong portfolios started on Month 1 of university. The ones who start in Year 3 are always catching up. The market does not wait for you to feel ready.</p>
+  </div>
+</section>
+
+<footer>
+  <p>MIS Career Roadmap 2030 — Built for Gebze Technical University MIS Students</p>
+  <p style="margin-top: 8px;">Sources: <span>WEF Future of Jobs 2025</span> · <span>CompTIA State of Tech Workforce 2025</span> · <span>AI Workforce Consortium 2025</span> · <span>BLS Occupational Outlook 2034</span> · <span>McKinsey Global Institute</span> · <span>ISC2 Cybersecurity Workforce Study 2025</span></p>
+  <p style="margin-top: 8px; color: #6a6972;">Compiled June 2026 · Evidence-based career intelligence</p>
+</footer>
+
+</body>
+</html>

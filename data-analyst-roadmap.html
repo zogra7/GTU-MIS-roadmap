@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Data Analyst Roadmap — 5 Years</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1A24;
+    --ink-soft:#152433;
+    --ink-card:#172938;
+    --parchment:#EDE6D6;
+    --parchment-dim:#C9C2B2;
+    --amber:#D98E3C;
+    --amber-soft:#E8B473;
+    --teal:#3F7A78;
+    --teal-soft:#5C9A97;
+    --slate:#7C8A99;
+    --rule:rgba(237,230,214,0.12);
+    --rule-strong:rgba(237,230,214,0.22);
+    --display:'Fraunces', serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:var(--body);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:var(--amber-soft);}
+  ::selection{background:var(--amber); color:var(--ink);}
+
+  /* ===== Texture / atmosphere ===== */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(ellipse 900px 600px at 15% -10%, rgba(63,122,120,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 8%, rgba(217,142,60,0.10), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ===== Progress spine (signature element) ===== */
+  #spine-track{
+    position:fixed;
+    left:28px;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:var(--rule);
+    z-index:50;
+    display:none;
+  }
+  #spine-fill{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:0%;
+    background:linear-gradient(180deg, var(--teal), var(--amber));
+    transition:height 0.1s linear;
+  }
+  .spine-node{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2px solid var(--slate);
+    cursor:pointer;
+    z-index:2;
+    transition:border-color .25s, background .25s, box-shadow .25s;
+  }
+  .spine-node.active{
+    border-color:var(--amber);
+    background:var(--amber);
+    box-shadow:0 0 0 4px rgba(217,142,60,0.18);
+  }
+  .spine-node:hover{ border-color:var(--amber-soft); }
+  .spine-label{
+    position:absolute;
+    left:48px;
+    top:-7px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--slate);
+    white-space:nowrap;
+    opacity:0;
+    transform:translateX(-6px);
+    transition:opacity .2s, transform .2s;
+    pointer-events:none;
+  }
+  .spine-node:hover .spine-label,
+  .spine-node.active .spine-label{
+    opacity:1;
+    transform:translateX(0);
+    color:var(--parchment);
+  }
+
+  @media (min-width:880px){
+    #spine-track{ display:block; }
+  }
+
+  /* ===== Top nav ===== */
+  nav#topnav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(15,26,36,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:14px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .nav-mark{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber-soft);
+    letter-spacing:0.04em;
+    flex-shrink:0;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-mark .dot{ width:6px; height:6px; border-radius:50%; background:var(--amber); display:inline-block;}
+  .nav-links{
+    display:none;
+    gap:22px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.03em;
+  }
+  .nav-links a{
+    color:var(--slate);
+    text-decoration:none;
+    transition:color .2s;
+    white-space:nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--parchment); }
+  @media (min-width:1040px){
+    .nav-links{ display:flex; }
+  }
+  #menu-btn{
+    display:flex;
+    background:none;
+    border:1px solid var(--rule-strong);
+    color:var(--parchment);
+    border-radius:6px;
+    padding:8px 12px;
+    font-family:var(--mono);
+    font-size:12px;
+    cursor:pointer;
+  }
+  @media (min-width:1040px){
+    #menu-btn{ display:none; }
+  }
+  #mobile-menu{
+    display:none;
+    flex-direction:column;
+    background:var(--ink-soft);
+    border-bottom:1px solid var(--rule);
+    padding:8px 28px 18px;
+  }
+  #mobile-menu.open{ display:flex; }
+  #mobile-menu a{
+    color:var(--parchment-dim);
+    text-decoration:none;
+    padding:10px 0;
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  #mobile-menu a:last-child{ border-bottom:none; }
+
+  /* ===== Layout shell ===== */
+  main{
+    position:relative;
+    z-index:1;
+    padding-left:0;
+  }
+  @media (min-width:880px){
+    main{ padding-left:64px; }
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  section{
+    padding:88px 0 8px;
+    border-bottom:1px solid var(--rule);
+    scroll-margin-top:70px;
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal-soft);
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px;
+    height:1px;
+    background:var(--teal-soft);
+  }
+
+  h1,h2,h3,h4{
+    font-family:var(--display);
+    font-weight:600;
+    margin:0 0 0.5em;
+    color:var(--parchment);
+    letter-spacing:-0.01em;
+  }
+  h2{ font-size:clamp(1.7rem, 3.2vw, 2.5rem); font-weight:600; font-variation-settings:'opsz' 40;}
+  h3{ font-size:1.32rem; font-weight:600; margin-top:2em; color:var(--amber-soft); font-variation-settings:'opsz' 24;}
+  h4{ font-size:1.05rem; font-weight:600; color:var(--parchment); font-family:var(--body); margin-top:1.6em;}
+
+  p{ color:var(--parchment-dim); margin:0 0 1.1em; max-width:68ch; }
+  strong{ color:var(--parchment); font-weight:600;}
+
+  .lede{
+    font-size:1.18rem;
+    color:var(--parchment);
+    max-width:62ch;
+  }
+
+  /* ===== Hero ===== */
+  #hero{
+    padding:140px 0 90px;
+    border-bottom:1px solid var(--rule);
+  }
+  .hero-kicker{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber-soft);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero-kicker .pulse{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 0 rgba(217,142,60,0.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(217,142,60,0.45); }
+    70%{ box-shadow:0 0 0 8px rgba(217,142,60,0); }
+    100%{ box-shadow:0 0 0 0 rgba(217,142,60,0); }
+  }
+  #hero h1{
+    font-size:clamp(2.4rem, 6.2vw, 4.3rem);
+    line-height:1.04;
+    max-width:14ch;
+    font-variation-settings:'opsz' 90;
+  }
+  #hero h1 em{
+    font-style:italic;
+    color:var(--amber-soft);
+  }
+  .hero-sub{
+    font-size:1.2rem;
+    color:var(--parchment-dim);
+    max-width:54ch;
+    margin-top:20px;
+  }
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    margin-top:42px;
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .hero-meta .item{ color:var(--slate); }
+  .hero-meta .item b{ color:var(--parchment); display:block; font-size:1.5rem; font-family:var(--display); font-weight:600;}
+
+  .hero-cta{
+    margin-top:46px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.02em;
+    padding:13px 22px;
+    border-radius:7px;
+    text-decoration:none;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .15s, background .2s, border-color .2s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{
+    background:var(--amber);
+    color:var(--ink);
+    font-weight:600;
+  }
+  .btn-primary:hover{ background:var(--amber-soft); }
+  .btn-ghost{
+    border-color:var(--rule-strong);
+    color:var(--parchment);
+    background:transparent;
+  }
+  .btn-ghost:hover{ border-color:var(--amber-soft); color:var(--amber-soft); }
+
+  /* ===== Reusable bits ===== */
+  .grid-2{ display:grid; grid-template-columns:1fr; gap:18px; margin:28px 0;}
+  @media (min-width:700px){ .grid-2{ grid-template-columns:1fr 1fr; } }
+  .grid-3{ display:grid; grid-template-columns:1fr; gap:16px; margin:28px 0;}
+  @media (min-width:700px){ .grid-3{ grid-template-columns:1fr 1fr 1fr; } }
+
+  .card{
+    background:var(--ink-card);
+    border:1px solid var(--rule);
+    border-radius:10px;
+    padding:24px;
+  }
+  .card h4{ margin-top:0; }
+
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:var(--teal-soft);
+    background:rgba(63,122,120,0.14);
+    border:1px solid rgba(63,122,120,0.3);
+    border-radius:5px;
+    padding:3px 9px;
+    margin:0 6px 6px 0;
+  }
+  .tag.amber{
+    color:var(--amber-soft);
+    background:rgba(217,142,60,0.12);
+    border-color:rgba(217,142,60,0.32);
+  }
+
+  blockquote{
+    margin:32px 0;
+    padding:4px 0 4px 22px;
+    border-left:3px solid var(--amber);
+    font-family:var(--display);
+    font-style:italic;
+    font-size:1.18rem;
+    color:var(--parchment);
+    font-variation-settings:'opsz' 30;
+  }
+
+  .compare-table{
+    width:100%;
+    border-collapse:collapse;
+    margin:24px 0;
+    font-size:0.95rem;
+  }
+  .compare-table th, .compare-table td{
+    text-align:left;
+    padding:12px 14px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .compare-table th{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--slate);
+    font-weight:500;
+  }
+  .compare-table td{ color:var(--parchment-dim); }
+  .compare-table td.label{ color:var(--amber-soft); font-family:var(--mono); font-size:13px; white-space:nowrap;}
+
+  /* ===== Skill block (Year 1) ===== */
+  .skill-block{
+    border:1px solid var(--rule);
+    border-radius:10px;
+    margin:20px 0;
+    overflow:hidden;
+    background:var(--ink-card);
+  }
+  .skill-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 22px;
+    cursor:pointer;
+    user-select:none;
+    gap:16px;
+  }
+  .skill-head:hover{ background:rgba(237,230,214,0.02); }
+  .skill-name{
+    font-family:var(--display);
+    font-size:1.15rem;
+    color:var(--parchment);
+    font-weight:600;
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+  }
+  .skill-name .mono-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink);
+    background:var(--teal-soft);
+    padding:2px 8px;
+    border-radius:4px;
+    letter-spacing:0.03em;
+  }
+  .chevron{
+    width:10px; height:10px;
+    border-right:2px solid var(--slate);
+    border-bottom:2px solid var(--slate);
+    transform:rotate(45deg);
+    transition:transform .25s;
+    flex-shrink:0;
+  }
+  .skill-block.open .chevron{ transform:rotate(-135deg); }
+  .skill-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .35s ease;
+  }
+  .skill-block.open .skill-body{ max-height:1400px; }
+  .skill-body-inner{
+    padding:0 22px 24px;
+    border-top:1px solid var(--rule);
+    padding-top:18px;
+  }
+  .skill-body-inner .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--teal-soft);
+    margin:18px 0 6px;
+    display:block;
+  }
+  .skill-body-inner .label:first-child{ margin-top:0; }
+  .practice-box{
+    background:rgba(217,142,60,0.07);
+    border:1px solid rgba(217,142,60,0.25);
+    border-radius:8px;
+    padding:16px 18px;
+    margin-top:8px;
+  }
+  .practice-box p{ margin:0; color:var(--parchment); font-size:0.96rem;}
+  .practice-box .label{ color:var(--amber-soft); }
+
+  /* ===== Year nodes (Part 3 roadmap) ===== */
+  .year-block{
+    position:relative;
+    margin:50px 0;
+    padding-left:0;
+  }
+  .year-num{
+    font-family:var(--display);
+    font-size:4.2rem;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--rule-strong);
+    line-height:1;
+    position:absolute;
+    top:-12px;
+    right:0;
+    font-weight:700;
+    z-index:0;
+    user-select:none;
+  }
+  .year-head{
+    position:relative;
+    z-index:1;
+    margin-bottom:6px;
+  }
+  .year-goal{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--amber-soft);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  /* ===== Project cards (Part 4) ===== */
+  .project-card{
+    border:1px solid var(--rule);
+    border-radius:10px;
+    background:var(--ink-card);
+    margin:18px 0;
+    overflow:hidden;
+  }
+  .project-head{
+    padding:20px 22px;
+    cursor:pointer;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    user-select:none;
+  }
+  .project-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink);
+    background:var(--amber);
+    width:30px; height:30px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-weight:600;
+  }
+  .project-title-wrap{ flex:1; }
+  .project-sector{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--teal-soft);
+    display:block;
+    margin-bottom:3px;
+  }
+  .project-title{
+    font-family:var(--body);
+    font-weight:600;
+    color:var(--parchment);
+    font-size:1.02rem;
+  }
+  .project-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .4s ease;
+  }
+  .project-card.open .project-body{ max-height:1200px; }
+  .project-body-inner{
+    padding:0 22px 24px 68px;
+    border-top:1px solid var(--rule);
+    padding-top:18px;
+  }
+  .pb-row{ margin-bottom:14px; }
+  .pb-row .k{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--slate);
+    display:block;
+    margin-bottom:4px;
+  }
+  .pb-row p{ margin:0; font-size:0.95rem; }
+  .pb-row.impress{
+    background:rgba(63,122,120,0.08);
+    border-left:3px solid var(--teal-soft);
+    padding:12px 16px;
+    border-radius:0 6px 6px 0;
+  }
+  .pb-row.impress .k{ color:var(--teal-soft); }
+  .pb-row.impress p{ color:var(--parchment); }
+
+  /* ===== Weekly system chart ===== */
+  .week-bars{ margin:30px 0; }
+  .week-row{
+    display:grid;
+    grid-template-columns:200px 1fr 60px;
+    align-items:center;
+    gap:14px;
+    margin-bottom:14px;
+  }
+  @media (max-width:600px){
+    .week-row{ grid-template-columns:1fr; gap:6px; }
+  }
+  .week-label{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--parchment-dim);
+  }
+  .week-track{
+    height:10px;
+    background:rgba(237,230,214,0.06);
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .week-fill{
+    height:100%;
+    border-radius:5px;
+    width:0%;
+    transition:width 1.1s cubic-bezier(.16,1,.3,1);
+    background:linear-gradient(90deg, var(--teal), var(--teal-soft));
+  }
+  .week-fill.amber{ background:linear-gradient(90deg, var(--amber), var(--amber-soft)); }
+  .week-hours{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--slate);
+    text-align:right;
+  }
+
+  /* ===== Mission / final ===== */
+  #mission{
+    padding-bottom:120px;
+  }
+  .mission-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+    margin:32px 0;
+  }
+  @media (min-width:700px){
+    .mission-grid{ grid-template-columns:1fr 1fr; }
+  }
+  .mission-card{
+    border-radius:10px;
+    padding:24px;
+    border:1px solid var(--rule);
+  }
+  .mission-card.focus{ background:rgba(63,122,120,0.08); border-color:rgba(63,122,120,0.3); }
+  .mission-card.ignore{ background:rgba(124,138,153,0.06); border-color:var(--rule-strong); }
+  .mission-card.build{ background:rgba(217,142,60,0.07); border-color:rgba(217,142,60,0.28); }
+  .mission-card.become{ background:rgba(237,230,214,0.04); border-color:var(--rule-strong); }
+  .mission-card h4{ margin-top:0; font-family:var(--mono); font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; }
+  .mission-card.focus h4{ color:var(--teal-soft); }
+  .mission-card.ignore h4{ color:var(--slate); }
+  .mission-card.build h4{ color:var(--amber-soft); }
+  .mission-card.become h4{ color:var(--parchment); }
+  .mission-card ul{ margin:0; padding-left:18px; }
+  .mission-card li{ color:var(--parchment-dim); margin-bottom:8px; font-size:0.95rem; }
+
+  .final-line{
+    font-family:var(--display);
+    font-size:clamp(1.4rem, 2.6vw, 1.9rem);
+    font-style:italic;
+    color:var(--parchment);
+    text-align:center;
+    max-width:46ch;
+    margin:60px auto 0;
+    line-height:1.4;
+    font-variation-settings:'opsz' 40;
+  }
+
+  footer{
+    text-align:center;
+    padding:50px 24px 60px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+  }
+
+  ul.plain{ padding-left:20px; margin:0 0 1.1em; }
+  ul.plain li{ color:var(--parchment-dim); margin-bottom:6px; }
+
+  .scroll-x{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* generic fade-in on scroll */
+  .fade-up{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="spine-track"><div id="spine-fill"></div></div>
+
+<nav id="topnav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-mark"><span class="dot"></span>ROADMAP / 2026&ndash;2031</a>
+    <div class="nav-links">
+      <a href="#position" data-sec="position">Position</a>
+      <a href="#mindset" data-sec="mindset">Mindset</a>
+      <a href="#roadmap" data-sec="roadmap">5-Year Plan</a>
+      <a href="#portfolio" data-sec="portfolio">Portfolio</a>
+      <a href="#internships" data-sec="internships">Internships</a>
+      <a href="#market" data-sec="market">Market</a>
+      <a href="#week" data-sec="week">Weekly System</a>
+      <a href="#mission" data-sec="mission">Mission</a>
+    </div>
+    <button id="menu-btn">MENU</button>
+  </div>
+  <div id="mobile-menu">
+    <a href="#position">Position</a>
+    <a href="#mindset">Mindset</a>
+    <a href="#roadmap">5-Year Plan</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#internships">Internships</a>
+    <a href="#market">Market</a>
+    <a href="#week">Weekly System</a>
+    <a href="#mission">Mission</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="wrap">
+  <div class="hero-kicker"><span class="pulse"></span>FIRST-YEAR MIS &middot; GEBZE TECHNICAL UNIVERSITY &middot; TARGET: DATA ANALYST</div>
+  <h1>Proof beats theory.<br>Judgment beats <em>syntax</em>.</h1>
+  <p class="hero-sub">A 5-year roadmap from first-year MIS student to a Data Analyst companies want to hire <em>before</em> graduation &mdash; built around what employers actually evaluate in 2026, not generic "learn to code" advice.</p>
+
+  <div class="hero-meta">
+    <div class="item"><b>5</b>years mapped</div>
+    <div class="item"><b>10</b>portfolio projects</div>
+    <div class="item"><b>21%</b>annual market growth*</div>
+    <div class="item"><b>0</b>buzzwords without explanation</div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#roadmap" class="btn btn-primary">Jump to the 5-year plan &rarr;</a>
+    <a href="#position" class="btn btn-ghost">Start from the beginning</a>
+  </div>
+</section>
+
+<!-- ============ PART 1: POSITION ============ -->
+<section id="position" class="wrap">
+  <p class="eyebrow">Part 1</p>
+  <h2>Understanding your position</h2>
+  <p class="lede">You're not starting from zero, and you're not starting from the same place as everyone else competing for the same roles. Here's exactly where MIS puts you relative to the three groups you'll be compared against.</p>
+
+  <table class="compare-table scroll-x">
+    <tr>
+      <th style="width:18%">Compared to</th>
+      <th style="width:41%">Your advantage</th>
+      <th>Your gap</th>
+    </tr>
+    <tr>
+      <td class="label">CS Students</td>
+      <td>You naturally absorb business vocabulary &mdash; revenue, churn, margin, operations &mdash; because it's built into your coursework. You won't need to retrofit business context onto technical skill later; you're building both at once.</td>
+      <td>Your raw coding depth will be shallower. A CS student who's spent years on algorithms and software architecture will out-code you in pure programming. You don't need to win that fight &mdash; you need enough fluency to manipulate and analyze data, not build production software.</td>
+    </tr>
+    <tr>
+      <td class="label">Business Students</td>
+      <td>You can actually go get the data and analyze it yourself. A business student can talk about what the numbers might show; you can go look. This is the single biggest differentiator for entry-level hiring.</td>
+      <td>Weaker formal training in strategy frameworks or deep industry-specific knowledge (e.g. finance statements). Closeable by deliberately choosing a domain to specialize in later.</td>
+    </tr>
+    <tr>
+      <td class="label">Self-Taught Analysts</td>
+      <td>You understand how data actually flows through an organization &mdash; ERP, CRM, transactional systems &mdash; not just how to query a clean CSV someone handed you. This intuition prevents real mistakes later.</td>
+      <td>They often have more hands-on portfolio hours already, since they're not balancing it against a full course load. You need to match their intensity despite less free time &mdash; that tension is what this whole roadmap manages.</td>
+    </tr>
+  </table>
+
+  <h3>What should you actually use MIS for?</h3>
+  <p>Don't treat your degree as the destination &mdash; treat it as scaffolding for three things:</p>
+  <div class="grid-3">
+    <div class="card">
+      <h4>01 &middot; Vocabulary</h4>
+      <p style="font-size:0.93rem">The business and systems-thinking language that self-taught people lack.</p>
+    </div>
+    <div class="card">
+      <h4>02 &middot; Access</h4>
+      <p style="font-size:0.93rem">A peer network and faculty access for projects, recommendations, and local company intel.</p>
+    </div>
+    <div class="card">
+      <h4>03 &middot; Runway</h4>
+      <p style="font-size:0.93rem">Four years of time to build a serious portfolio before you need a paycheck. Most jobs won't give you that.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 2: MINDSET ============ -->
+<section id="mindset" class="wrap">
+  <p class="eyebrow">Part 2</p>
+  <h2>The mindset for the next 5 years</h2>
+  <p class="lede">Skills are necessary but not sufficient. This is the thinking that decides whether you become employable, or just accumulate credentials.</p>
+
+  <blockquote>Treat your degree as the minimum credibility threshold &mdash; not the main project.</blockquote>
+
+  <div id="mindset-accordion"></div>
+</section>
+
+<!-- ============ PART 3: 5-YEAR ROADMAP ============ -->
+<section id="roadmap" class="wrap">
+  <p class="eyebrow">Part 3</p>
+  <h2>The 5-year roadmap</h2>
+  <p class="lede">Five stages. Each one builds the credibility for the next. Click any year on the timeline, or scroll through.</p>
+
+  <div id="years-container"></div>
+</section>
+
+<!-- ============ PART 4: PORTFOLIO ============ -->
+<section id="portfolio" class="wrap">
+  <p class="eyebrow">Part 4</p>
+  <h2>Your portfolio, the way a web developer has a website</h2>
+  <p class="lede">A web developer proves skill with something you can click through. Your equivalent is a <strong>complete decision-support package</strong>: a defined business problem, a realistic dataset, a clear analysis, a visual output, and a specific recommendation. The recommendation is the part most student portfolios skip &mdash; and it's the part that actually matters.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag">Structure</span>
+      <h4>Every project needs these 7 parts</h4>
+      <ul class="plain" style="font-size:0.92rem">
+        <li>Company situation</li>
+        <li>The problem, in plain language</li>
+        <li>Data needed, and where it'd come from</li>
+        <li>Tools used, and why they fit</li>
+        <li>Your actual analysis &mdash; including dead ends</li>
+        <li>Final result (dashboard / report / chart)</li>
+        <li>Why this impresses an employer</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag amber">The test</span>
+      <h4>Pick 3&ndash;4, not all 10</h4>
+      <p style="font-size:0.92rem">Quality beats quantity. Choose the projects that match a domain you actually want to specialize in (Part 3, Year 3) and go deep &mdash; one project with real judgment calls beats five shallow tutorial clones.</p>
+    </div>
+  </div>
+
+  <h3>10 realistic company projects</h3>
+  <div id="projects-container"></div>
+</section>
+
+<!-- ============ PART 5: INTERNSHIPS ============ -->
+<section id="internships" class="wrap">
+  <p class="eyebrow">Part 5</p>
+  <h2>Internship strategy, step by step</h2>
+  <p class="lede">How a first-year student with no experience actually gets in the door.</p>
+  <div id="internship-container"></div>
+</section>
+
+<!-- ============ PART 6: MARKET ============ -->
+<section id="market" class="wrap">
+  <p class="eyebrow">Part 6</p>
+  <h2>The job market &mdash; now and the next 5&ndash;10 years</h2>
+  <p class="lede">Two things are true at once: data roles are growing fast, and entry-level hiring has gotten harder. Here's the real picture, not the recruiter-brochure version.</p>
+  <div id="market-container"></div>
+</section>
+
+<!-- ============ PART 7: WEEKLY SYSTEM ============ -->
+<section id="week" class="wrap">
+  <p class="eyebrow">Part 7</p>
+  <h2>A realistic weekly system</h2>
+  <p class="lede">This needs to survive years, not a sprint you burn out on by November. Hover or tap each bar.</p>
+
+  <div class="week-bars" id="week-bars"></div>
+
+  <p style="font-size:0.9rem; color:var(--slate); margin-top:24px;"><strong style="color:var(--slate)">During exam periods:</strong> let project work and applications drop to near-zero temporarily and protect your GPA. This roadmap assumes cycles of high-intensity project weeks and high-intensity exam weeks &mdash; not doing everything, every week, forever.</p>
+</section>
+
+<!-- ============ FINAL: MISSION ============ -->
+<section id="mission" class="wrap">
+  <p class="eyebrow">Final Output</p>
+  <h2>My mission for the next 5 years</h2>
+
+  <div class="mission-grid">
+    <div class="mission-card focus">
+      <h4>Focus on</h4>
+      <ul>
+        <li>Building real, well-explained projects that solve believable business problems</li>
+        <li>Getting hands-on experience early, even imperfect or unpaid</li>
+        <li>The judgment to ask the right business question &mdash; the part AI can't replace</li>
+        <li>Using AI tools to work faster, not as a crutch that replaces understanding</li>
+      </ul>
+    </div>
+    <div class="mission-card ignore">
+      <h4>Ignore</h4>
+      <ul>
+        <li>Chasing every trending tool or certificate</li>
+        <li>Squeezing GPA from 3.6 to 3.9 at the expense of project time</li>
+        <li>Generic "just learn to code" advice that ignores what's actually evaluated</li>
+        <li>Waiting for confidence before applying &mdash; confidence comes from doing</li>
+      </ul>
+    </div>
+    <div class="mission-card build">
+      <h4>Build</h4>
+      <ul>
+        <li>A portfolio of reasoned, business-framed projects &mdash; not just code</li>
+        <li>A visible, consistent presence as I go, not just at graduation</li>
+        <li>Real internship/project experience across more than one domain</li>
+        <li>A specific point of view on one or two industries</li>
+      </ul>
+    </div>
+    <div class="mission-card become">
+      <h4>Become</h4>
+      <ul>
+        <li>Someone who treats data as a tool for answering questions, not an end in itself</li>
+        <li>Someone who makes a complex finding simple for a non-technical manager</li>
+        <li>Someone who treats rejection as information, not a verdict</li>
+        <li>Someone who builds steadily, in public, over years</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="final-line">"The goal isn't to know a lot about data. It's to become someone a company trusts to find the answer when they don't yet know the question."</p>
+</section>
+
+</main>
+
+<footer>
+  Built for a first-year MIS student at Gebze Technical University &middot; *Market figures from 2026 industry research, Part 6 &middot; Revisit this every semester &mdash; the plan should evolve with you
+</footer>
+
+<script>
+// ===================== MINDSET (Part 2) =====================
+const MINDSET = [
+  {
+    title: "How to approach university",
+    body: "Think of your degree as the minimum credibility threshold, not the main project. Pass your courses, keep a respectable GPA &mdash; but your real curriculum runs in parallel, built from projects, internships, and self-directed learning. University gives you time, access, and a credential. It rarely gives you, by itself, proof that you can solve a real problem."
+  },
+  {
+    title: "Grades vs. practical skills",
+    body: "Don't tank your GPA &mdash; a very low one can disqualify you from internship pipelines before a human reads your portfolio. But beyond a healthy GPA, extra study time is better spent on projects than squeezing out the last few percentage points. A 3.9 GPA with no projects loses to a 3.3 with three strong, well-explained projects, almost every time, for an entry-level data role."
+  },
+  {
+    title: "How to think about internships",
+    body: "Don't wait to feel ready &mdash; that feeling doesn't arrive on a schedule. Think of internships as a forcing function: applying and interviewing, even underprepared, is how you find out what you're missing, months before it would otherwise become obvious. Apply earlier than feels comfortable."
+  },
+  {
+    title: "How to think about networking",
+    body: "Not collecting LinkedIn connections or cold-messaging strangers for a job. Done well, it's becoming a known, helpful presence in a small circle &mdash; serious classmates, professors doing applied research, alumni in data roles. The goal is being visible doing real work, so your name comes to mind when someone hears about an opening. This takes months to build &mdash; start now, not when you need a job."
+  },
+  {
+    title: "How to think about failure and rejection",
+    body: "You will be wrong constantly in data work &mdash; bugs, incomplete assumptions, dashboards redesigned twice. Normal craft, not a sign you're unsuited for it. Apply the same logic to job rejections: they tell you something about fit or timing, not your worth. Track why you think you were rejected when you can find out, adjust, and keep moving."
+  },
+  {
+    title: "How to avoid becoming a certificate collector",
+    body: "A certificate proves you sat through content. It does not prove you can apply it. The test: can you use it to answer a real question about real data, and explain your reasoning to someone non-technical? If you finish a course and can't point to a project where you used it, the course added a resume line, not a skill."
+  }
+];
+
+// ===================== 5-YEAR ROADMAP (Part 3) =====================
+const YEARS = [
+  {
+    year: "1",
+    label: "Right Now",
+    goal: "Build foundation. Become internship-ready.",
+    intro: "By the end of this year, you should be able to take a messy business dataset and produce a clear, useful analysis from start to finish &mdash; independently. The order matters less than the principle: never learn a tool in isolation. Always attach it to a business question.",
+    skills: [
+      {
+        name: "Excel", tagcolor:"teal",
+        why: "Despite being \"old,\" Excel remains one of the most requested tools in real job postings &mdash; most small-to-mid businesses still run reporting on it, and it's the fastest way to explore a dataset before reaching for code.",
+        how: "Quick ad-hoc analysis, financial models, pivot-table reporting, exec-ready summaries when a full dashboard is overkill.",
+        practice: "Don't \"learn Excel.\" Take a fake retail company's sales data and answer: why did profit decrease last quarter? Build pivot tables segmenting by product, region, and time period until you find the driver. Write a one-paragraph explanation as if for a store manager who's never seen a pivot table."
+      },
+      {
+        name: "SQL", tagcolor:"teal",
+        why: "Company data almost never lives in a spreadsheet &mdash; it lives in databases. SQL is how you get it out. It's consistently the single most requested skill in data analyst job postings.",
+        how: "Pulling exactly the data needed for a report, joining data from multiple systems (customer data + transactions), filtering large datasets down to what matters.",
+        practice: "Set up a free database (PostgreSQL or SQLite) with a realistic multi-table schema &mdash; customers, orders, products. Answer business questions only through SQL: which customer segment has the highest repeat-purchase rate? Window functions and CTEs are expected even at junior level &mdash; don't skip them."
+      },
+      {
+        name: "Python", tagcolor:"teal",
+        why: "Python lets you do what Excel can't: handle large or messy datasets, automate repetitive cleaning, and do basic statistical work.",
+        how: "Cleaning ugly real-world data, automating recurring reports, basic exploratory analysis with pandas.",
+        practice: "Take a genuinely messy dataset (missing values, inconsistent formatting, duplicates) and write a script that cleans it into something usable, then answer a business question with pandas &mdash; e.g. which marketing channel has the best return on ad spend? The skill being tested is making garbage data usable, not syntax."
+      },
+      {
+        name: "Statistics", tagcolor:"amber",
+        why: "The part people skip &mdash; and the part that separates someone who reports numbers from someone trusted with a recommendation. Without it, you can't tell a real pattern from random noise.",
+        how: "A/B test evaluation (did the new design actually perform better, or did it just look that way?), confidence intervals on forecasts, knowing when a sample size is too small to trust.",
+        practice: "Take any analysis you've built and ask: is this difference actually significant, or could it be random variation? Run a basic hypothesis test or confidence interval on it. Build the habit of asking this before stating a conclusion."
+      },
+      {
+        name: "Data Visualization", tagcolor:"teal",
+        why: "A correct analysis nobody understands is worthless to a business. Visualization is how your finding lands with someone who has 90 seconds to look at it.",
+        how: "Dashboards for ongoing monitoring (sales trends, churn), one-off charts for a specific decision (should we launch this product in this region?).",
+        practice: "Take any analysis and build one chart that, on its own, tells the story &mdash; no explanation needed. Harder than it sounds; most beginners build cluttered charts that show everything and communicate nothing."
+      },
+      {
+        name: "Business Knowledge", tagcolor:"amber",
+        why: "Without it, you can run any analysis technically correctly and still produce something useless, because you didn't understand what the business actually needed.",
+        how: "Every project starts with a business problem, not a dataset &mdash; profit declining, customers churning, unclear marketing ROI.",
+        practice: "For every project, write the business problem before touching data: \"Company X's [metric] is doing [bad thing]. Why, and what should they do?\" If you can't write that sentence, you're not ready to start yet."
+      }
+    ],
+    habits: [
+      "Keep a simple log of every project: problem, what you did, what you found, what you'd do differently &mdash; this becomes your portfolio narrative later.",
+      "Get comfortable explaining technical work in plain language out loud, even to non-technical friends or family.",
+      "Start using AI tools (ChatGPT, Claude, Copilot) as part of your workflow now. Employers expect AI fluency even at entry level &mdash; the skill is knowing when to trust the output and when to double-check it."
+    ]
+  },
+  {
+    year: "2",
+    label: "First Internship",
+    goal: "Get your first serious internship.",
+    intro: "Aim for 3&ndash;4 solid, well-documented projects before applying seriously. Quality matters far more than quantity &mdash; one project where you clearly explain the business problem, your approach, what you found, and what you'd recommend beats five shallow ones with just code and no narrative.",
+    cards: [
+      {
+        h: "How to approach companies",
+        items: [
+          "Don't only apply through job boards &mdash; the most competitive, least personal channel. Reach out directly to small and mid-sized companies, who are far more likely to create an internship for a motivated student than a rigid corporate pipeline.",
+          "Use your university's career office and any professor doing applied or industry-facing research &mdash; underused channels with far less competition than public job boards.",
+          "Local Turkish companies, especially in manufacturing, retail, fintech, and logistics, increasingly need basic data analysis and often can't afford senior hires &mdash; a realistic opening for a motivated student."
+        ]
+      },
+      {
+        h: "What titles to apply for",
+        items: [
+          "Data Analyst Intern, BI Intern, Business Analyst Intern, MIS Intern.",
+          "Don't filter out broader titles like \"Operations Intern\" or \"Marketing Intern\" at clearly data-driven companies &mdash; many involve real analytical work and are less competitive."
+        ]
+      },
+      {
+        h: "No experience yet? Here's how you still get in",
+        items: [
+          "Your projects ARE your experience at this stage. A well-documented project solving a realistic business problem is treated by many smaller companies as equivalent to junior work experience &mdash; especially if you can speak to it clearly in an interview.",
+          "The goal of your first internship isn't to already know everything &mdash; it's to prove you can learn fast and think clearly under real (if small) stakes."
+        ]
+      }
+    ]
+  },
+  {
+    year: "3",
+    label: "Become Competitive",
+    goal: "Move from student-level to professional-level.",
+    intro: "What's actually worth learning this year &mdash; and what to deliberately leave for later.",
+    worth: [
+      { tool: "Power BI / Tableau", verdict: "YES &mdash; go deep on one", detail: "Consistently among the top 3&ndash;5 requested skills alongside SQL, Excel, and Python. Don't learn both shallowly &mdash; pick one (Power BI is more common in Europe/Turkey) and build genuinely interactive, well-designed dashboards." },
+      { tool: "Cloud Basics", verdict: "YES &mdash; foundational level", detail: "You don't need to become a cloud engineer. Basic familiarity with BigQuery, Snowflake, or Azure is increasingly expected, since most real company data no longer lives on a single laptop. Competitive advantage now, heading toward requirement within a few years." },
+      { tool: "Data Engineering", verdict: "Basics only, don't specialize yet", detail: "Understanding how data pipelines work makes you a stronger analyst &mdash; you'll understand why your data looks the way it does and where it breaks. Full data engineering is a deeper specialization, useful to know exists, not necessary to master yet." },
+      { tool: "Machine Learning", verdict: "Concepts, not deep specialization", detail: "Understand regression, classification, and basic model evaluation well enough to interpret a model's output and explain it to a stakeholder. The 2026 expectation is \"can use and interpret models,\" not \"can build novel ones from scratch.\"" }
+    ],
+    intro2: "A second internship, ideally with more ownership than your first &mdash; or a part-time/freelance analytics project for a real small business, even unpaid early on. Start developing a light specialization in one business domain (retail, finance, supply chain, marketing) &mdash; this increasingly differentiates analysts once everyone has similar tool skills."
+  },
+  {
+    year: "4",
+    label: "Graduate Job-Ready",
+    goal: "Graduate with job offers, not just a degree.",
+    intro: "Walk into final-year recruiting with a profile that doesn't need to apologize for being \"just a student.\"",
+    cards: [
+      {
+        h: "What your profile should look like",
+        items: [
+          "Two solid internships, or one strong internship plus consistent freelance/project work.",
+          "6&ndash;8 well-documented projects, a couple representing real or near-real business engagements.",
+          "One BI tool mastered, comfortable in SQL and Python, basic statistics fluency, a light domain specialization."
+        ]
+      },
+      {
+        h: "What your CV should contain",
+        items: [
+          "Lead with outcomes, not tool lists. \"Analyzed sales data across 12 regions to identify a 14% margin leak, recommended fix saving an estimated $X\" beats \"Proficient in Python, SQL, Excel.\"",
+          "Recruiters in 2026 explicitly look for evidence you can connect analysis to business impact &mdash; exactly what AI tools can't yet do well."
+        ]
+      },
+      {
+        h: "Competing internationally as an Indonesian student in Turkey",
+        items: [
+          "A genuinely unusual, useful combination, not a weakness, if framed correctly &mdash; you can credibly target both markets plus remote-friendly international roles.",
+          "Build your LinkedIn and portfolio in English by default &mdash; the language of the broadest job market available, and most data tooling and documentation runs in English regardless of company location."
+        ]
+      }
+    ]
+  },
+  {
+    year: "5",
+    label: "First Pro Year",
+    goal: "Become a strong Data Analyst, not a dashboard-maker.",
+    intro: "The analysts who stagnate wait to be told exactly what to build. The ones who grow ask why a dashboard is needed and what decision it supports &mdash; and sometimes push back when the requested dashboard wouldn't actually answer the real question.",
+    paths: [
+      { h: "Senior Data Analyst", d: "Take ownership of full projects end-to-end rather than just executing handed-down tasks. Get good at explaining trade-offs and recommendations persuasively to non-technical stakeholders, not just accurately." },
+      { h: "Analytics Engineer", d: "Go deeper into data infrastructure &mdash; building reliable, reusable data models (tools like dbt are now mainstream) rather than one-off analyses. A natural next step if you enjoyed the data engineering basics from Year 3." },
+      { h: "Data Engineer", d: "Move further from \"the analysis\" and into \"the systems that make analysis possible\" &mdash; pipelines, cloud infrastructure, architecture. Worth it if you enjoyed the technical/infrastructure side more than the stakeholder side." }
+    ],
+    habit: "Build this habit early in your first job: before building anything, restate the business question back to whoever asked, in your own words, and confirm it's right."
+  }
+];
+
+// ===================== 10 PROJECTS (Part 4) =====================
+const PROJECTS = [
+  {
+    sector: "Retail", title: "Declining Profit Margins",
+    situation: "A mid-size retail chain's profit margin has dropped 3 points over two quarters despite stable revenue.",
+    problem: "Why is margin shrinking, and where should management focus first?",
+    data: "Sales transactions, product costs, regional store data, discount/promotion records.",
+    tools: "SQL (extract & join), Excel or Python (margin calc by segment), Power BI (dashboard).",
+    analysis: "Break down margin by product category, region, and time. Check whether the cause is discounting, cost increases, or a shift toward lower-margin products.",
+    result: "A dashboard showing margin by segment with the specific driver isolated &mdash; e.g. \"70% of the margin drop comes from increased discounting in electronics in two regions.\"",
+    impress: "Shows you can isolate a single real driver out of several plausible causes, instead of just describing the overall trend."
+  },
+  {
+    sector: "SaaS", title: "Customer Churn",
+    situation: "A subscription software company is losing 8% of customers monthly and doesn't know why.",
+    problem: "Which customers are at risk, and what behavior predicts it?",
+    data: "Login frequency, feature usage, support ticket history, subscription tier, billing history.",
+    tools: "SQL, Python (pandas + basic logistic regression), Tableau or Power BI.",
+    analysis: "Identify usage patterns that precede cancellation (drop in login frequency, unresolved tickets) and build a simple risk score.",
+    result: "A churn-risk dashboard flagging at-risk accounts with the specific behavior driving the risk.",
+    impress: "Combines basic predictive thinking with a directly actionable output &mdash; exactly the move from descriptive to predictive analytics flagged as in-demand for 2026."
+  },
+  {
+    sector: "E-commerce", title: "Marketing Channel ROI",
+    situation: "Marketing spend is split across four channels (social, search, email, affiliate) with no clear sense of what's working.",
+    problem: "Which channel actually drives profitable customers, not just traffic?",
+    data: "Ad spend by channel, conversion data, customer lifetime value by acquisition source.",
+    tools: "SQL, Excel/Python, a clean comparative chart.",
+    analysis: "Calculate return on ad spend AND customer lifetime value per channel &mdash; not just immediate conversions, since a channel can look efficient short-term and unprofitable long-term.",
+    result: "A clear recommendation on reallocating budget, with the reasoning shown.",
+    impress: "Shows you understand \"more conversions\" isn't the same as \"more profit\" &mdash; a trap a shallow analysis would miss."
+  },
+  {
+    sector: "Manufacturing", title: "Supply Chain Delay",
+    situation: "A manufacturer's on-time delivery rate has dropped, increasing customer complaints.",
+    problem: "Where in the supply chain is the bottleneck?",
+    data: "Order timestamps at each production/shipping stage, supplier-level data, regional shipping data.",
+    tools: "SQL, Python, a process-flow style visualization.",
+    analysis: "Calculate time spent at each stage of the process and isolate where delays concentrate.",
+    result: "A visual showing exactly which stage and which supplier/region is the bottleneck.",
+    impress: "Supply chain is one of the largest-growth analytics areas right now &mdash; direct relevance to a high-demand sector."
+  },
+  {
+    sector: "Fintech", title: "Loan Default Risk",
+    situation: "A lender wants to understand what predicts loan default before approval.",
+    problem: "Which applicant characteristics correlate with default?",
+    data: "Loan applicant data (income, credit history, loan amount, repayment history) &mdash; use a public open dataset framed as advising a real lender.",
+    tools: "Python (logistic regression or decision tree), statistics (significance testing), a clear visual summary.",
+    analysis: "Identify the strongest predictors, and just as importantly, check which intuitive factors DON'T actually predict default well.",
+    result: "A simple, explainable risk model summary &mdash; not a black box, since explainability matters in finance.",
+    impress: "Shows statistical rigor and awareness that finance specifically requires defensible models, not just accurate ones."
+  },
+  {
+    sector: "Healthcare", title: "Appointment No-Shows",
+    situation: "A clinic loses significant revenue to patients who book and don't show up.",
+    problem: "Can no-shows be predicted and reduced?",
+    data: "Appointment time of day, day of week, lead time between booking and appointment, patient history.",
+    tools: "SQL, Python, Power BI.",
+    analysis: "Find the strongest predictors of no-shows (long lead time between booking and appointment date is a very common real-world driver).",
+    result: "A dashboard flagging high-risk appointment slots and a recommendation (reminder timing, targeted overbooking).",
+    impress: "Healthcare is flagged as one of the fastest-growing analytics sectors; shows sector awareness plus a genuinely actionable operational fix."
+  },
+  {
+    sector: "HR / People", title: "Employee Attrition",
+    situation: "A mid-size company has unusually high turnover in one department.",
+    problem: "What's driving people to leave &mdash; is it isolated or company-wide?",
+    data: "Tenure, department, performance review scores, promotion history, exit survey data (or a public HR analytics dataset).",
+    tools: "SQL, Python, a comparative visualization across departments.",
+    analysis: "Compare attrition drivers across departments to isolate whether the cause is department-specific (management) or systemic (compensation).",
+    result: "A clear, sensitive, well-reasoned conclusion &mdash; HR analytics requires careful, non-alarmist framing.",
+    impress: "Shows you can handle a people-sensitive analysis with appropriate nuance, not just treat employees like product SKUs."
+  },
+  {
+    sector: "Logistics", title: "Delivery Route Efficiency",
+    situation: "A delivery company wants to reduce fuel and time costs across its routes.",
+    problem: "Which routes/regions are inefficient, and why?",
+    data: "Delivery timestamps, distances, regional traffic patterns, vehicle data.",
+    tools: "SQL, Python, a geographic visualization if possible.",
+    analysis: "Compare actual delivery time/cost against expected baselines by region to find outliers.",
+    result: "A prioritized list of routes to optimize, with the estimated savings.",
+    impress: "Ties to the supply chain/logistics growth area and quantifies a recommendation in real cost terms &mdash; the \"business acumen\" skill flagged as scarce in junior candidates."
+  },
+  {
+    sector: "Media", title: "Content Engagement",
+    situation: "A streaming or media company wants to know what content keeps users engaged longest.",
+    problem: "What content characteristics correlate with longer watch time / lower drop-off?",
+    data: "Watch time, content metadata (genre, length, release date), user drop-off points (use a public dataset framed this way).",
+    tools: "SQL, Python, a clear comparative chart.",
+    analysis: "Identify patterns &mdash; e.g. specific genres or content lengths with notably higher completion rates.",
+    result: "A content-strategy recommendation backed by the data.",
+    impress: "Demonstrates you can work in a domain you may not have direct experience in, proving transferability of your analytical process."
+  },
+  {
+    sector: "Education", title: "Student Performance & Risk",
+    situation: "A university wants to identify students at risk of dropping out early.",
+    problem: "What early signals predict at-risk students?",
+    data: "Attendance, grades trajectory, course load, demographic factors &mdash; use synthetic data, never real personal student data without permission.",
+    tools: "SQL, Python, a simple predictive model.",
+    analysis: "Identify which early signals (e.g. a sharp grade decline in semester one) most reliably predict later dropout risk.",
+    result: "An early-warning dashboard concept.",
+    impress: "A deeply personal, well-understood domain for you as a student &mdash; lets you speak to it with genuine domain insight in an interview."
+  }
+];
+
+// ===================== INTERNSHIP STRATEGY (Part 5) =====================
+const INTERNSHIP_STEPS = [
+  {
+    q: "When should I start applying?",
+    a: "Realistically from the end of Year 1, once you have 1&ndash;2 real projects &mdash; even if you don't feel ready. Many students wait until they feel \"qualified enough\" and lose a year of compounding experience by doing so."
+  },
+  {
+    q: "How many applications per month?",
+    a: "Quality-targeted applications matter more than raw volume, but aim for roughly 10&ndash;20 well-targeted applications per month during active search periods, alongside 5&ndash;10 direct outreach messages to smaller companies without formal internship postings at all."
+  },
+  {
+    q: "How do I find companies?",
+    a: "University career fairs and career office listings; LinkedIn (filter by company size and industry, not just job title); local startup and SME directories in Turkey (far more reachable for a first internship than large multinational graduate programs); your professors' industry contacts."
+  },
+  {
+    q: "How do I message recruiters?",
+    a: "Keep it short, specific, and project-led. State exactly what you've built and what you could realistically help with &mdash; not a generic \"I'm passionate about data\" message. A recruiter reading a hundred similar messages notices the one that mentions a concrete project over the one that mentions enthusiasm."
+  },
+  {
+    q: "What should LinkedIn look like?",
+    a: "A clear, plain-language headline describing what you do (not just \"MIS Student\" &mdash; something like \"MIS Student | Data Analytics | SQL, Python, Power BI\"), a few posts about your projects (junior data professionals are now expected to do this to stand out), a complete experience/education section."
+  },
+  {
+    q: "What should GitHub contain?",
+    a: "Your project code, organized cleanly with a clear README for each project explaining the business problem and approach &mdash; not just code with no context. The narrative around the project matters as much as the code."
+  },
+  {
+    q: "What should my CV show?",
+    a: "Projects first if you lack formal experience, each described with the business problem and outcome, not just a tool list. Keep it one page at this stage."
+  },
+  {
+    q: "How do I get internships with zero experience?",
+    a: "Treat your strongest 2&ndash;3 projects as your experience section, described with the same seriousness as a real job: \"Analyzed X to identify Y, resulting in Z recommendation.\" Many smaller companies value a clearly-reasoned project over a vague resume line from a larger but irrelevant past job."
+  }
+];
+
+// ===================== MARKET (Part 6) =====================
+const MARKET_CARDS = [
+  {
+    h: "What's true right now",
+    body: "The global data analytics market is projected to grow at roughly 21% annually through the rest of the decade, with nearly 11.5 million new jobs in data science and analytics expected by late 2026 globally. At the same time, basic SQL and Python &mdash; sufficient five years ago &mdash; are now table stakes, not differentiators. Entry-level postings in the US are down significantly since 2023, with experience requirements creeping into roles labeled \"junior.\" This isn't unique to data &mdash; it's a broader white-collar pattern &mdash; but data roles aren't immune."
+  },
+  {
+    h: "Which industries will need analysts",
+    body: "Established global companies with mature data infrastructure, plus startups and mid-size companies scaling through analytics. Healthcare and finance lead hiring, with healthcare projected as the fastest-growing vertical due to patient data and predictive outcomes. Supply chain management is expected to hold roughly 26.5% of analytics market share in 2026."
+  },
+  {
+    h: "Which skills become more valuable",
+    body: "Interdisciplinary skills &mdash; ETL, data governance, cloud computing &mdash; as the field matures beyond pure reporting. Domain expertise alongside data skills is a growing hiring trend: an analyst who understands a specific industry's context will increasingly outperform a generalist with identical tool skills. Statistical and basic ML literacy is expected even for analysts who won't build models themselves."
+  },
+  {
+    h: "What AI will automate &mdash; and what stays human",
+    body: "Generative AI has automated lower-value tasks: basic SQL cleaning, simple pandas scripts, boilerplate visualizations &mdash; exactly why entry-level roles built around those tasks have contracted. What doesn't automate easily: problem formulation (translating a messy, ambiguous business problem into a clear data question) and business acumen (connecting insights to tangible outcomes). Communication, teamwork, and domain knowledge matter as much as technical skill."
+  },
+  {
+    h: "Europe, Asia, remote work, and your specific situation",
+    body: "Remote and hybrid arrangements are a meaningful part of the market &mdash; which matters directly for you, positioned between Indonesia and Turkey. You're not limited to one country's hiring market. Build an English-language portfolio and LinkedIn presence from the start. One honest caveat: the entry-level contraction is most documented in US/UK markets and most acutely affects fully remote-only entry-level postings, since companies are cautious about hiring unproven juniors without in-person oversight. This makes your in-person internship years in Turkey strategically important &mdash; the most realistic way to build the track record that later makes you credible for remote/international roles."
+  }
+];
+
+// ===================== WEEKLY SYSTEM (Part 7) =====================
+const WEEK_DATA = [
+  { label: "University coursework", hours: "varies", pct: 85, note: "Whatever it takes to stay genuinely solid &mdash; exam weeks temporarily eat into everything else, and that's fine.", amber:false },
+  { label: "Structured learning (courses)", hours: "3\u20134 hrs/wk", pct: 30, note: "Keep this capped &mdash; easy to over-invest here at the expense of actually building things.", amber:false },
+  { label: "Project work (the actual doing)", hours: "5\u20136 hrs/wk", pct: 60, note: "Your largest \"extra\" time block &mdash; this is what actually builds your portfolio.", amber:true },
+  { label: "Networking & community", hours: "1\u20132 hrs/wk", pct: 18, note: "Small and consistent beats occasional bursts.", amber:false },
+  { label: "Internship applications", hours: "2\u20133 hrs/wk", pct: 35, note: "Drops to near zero outside active search periods.", amber:true }
+];
+
+// ============================================================
+// RENDER: Mindset accordion
+// ============================================================
+function renderMindset(){
+  const root = document.getElementById('mindset-accordion');
+  MINDSET.forEach((m, i) => {
+    const block = document.createElement('div');
+    block.className = 'skill-block';
+    block.innerHTML = `
+      <div class="skill-head" data-idx="${i}">
+        <div class="skill-name"><span class="mono-tag">0${i+1}</span>${m.title}</div>
+        <div class="chevron"></div>
+      </div>
+      <div class="skill-body">
+        <div class="skill-body-inner">
+          <p style="margin:0;">${m.body}</p>
+        </div>
+      </div>
+    `;
+    root.appendChild(block);
+  });
+  root.addEventListener('click', (e) => {
+    const head = e.target.closest('.skill-head');
+    if(!head) return;
+    head.closest('.skill-block').classList.toggle('open');
+  });
+}
+
+// ============================================================
+// RENDER: Years (Part 3)
+// ============================================================
+function renderYears(){
+  const root = document.getElementById('years-container');
+
+  YEARS.forEach(y => {
+    const block = document.createElement('div');
+    block.className = 'year-block fade-up';
+    block.id = `year-${y.year}`;
+
+    let html = `
+      <div class="year-num">${y.year}</div>
+      <div class="year-head">
+        <p class="year-goal">Year ${y.year} &middot; ${y.label}</p>
+        <h3 style="margin-top:6px;">${y.goal}</h3>
+        <p>${y.intro}</p>
+      </div>
+    `;
+
+    // Year 1 — skill blocks
+    if(y.skills){
+      html += `<div class="year-skills"></div>`;
+    }
+
+    block.innerHTML = html;
+    root.appendChild(block);
+
+    if(y.skills){
+      const container = block.querySelector('.year-skills');
+      y.skills.forEach((s, i) => {
+        const sb = document.createElement('div');
+        sb.className = 'skill-block';
+        sb.innerHTML = `
+          <div class="skill-head">
+            <div class="skill-name">${s.name}<span class="mono-tag" style="background:${s.tagcolor==='amber' ? 'var(--amber-soft)' : 'var(--teal-soft)'}">SKILL</span></div>
+            <div class="chevron"></div>
+          </div>
+          <div class="skill-body">
+            <div class="skill-body-inner">
+              <span class="label">Why it matters</span>
+              <p>${s.why}</p>
+              <span class="label">How companies use it</span>
+              <p>${s.how}</p>
+              <div class="practice-box">
+                <span class="label">How to practice it as a student</span>
+                <p>${s.practice}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(sb);
+      });
+
+      // habits
+      const habitsDiv = document.createElement('div');
+      habitsDiv.innerHTML = `
+        <h4>Habits to build this year</h4>
+        <ul class="plain">${y.habits.map(h => `<li>${h}</li>`).join('')}</ul>
+      `;
+      block.appendChild(habitsDiv);
+    }
+
+    // Year 2, 4 — cards
+    if(y.cards){
+      const cardsDiv = document.createElement('div');
+      cardsDiv.className = 'grid-2';
+      y.cards.forEach(c => {
+        cardsDiv.innerHTML += `
+          <div class="card">
+            <h4>${c.h}</h4>
+            <ul class="plain" style="font-size:0.92rem;">${c.items.map(it => `<li>${it}</li>`).join('')}</ul>
+          </div>
+        `;
+      });
+      block.appendChild(cardsDiv);
+    }
+
+    // Year 3 — worth-it table + intro2
+    if(y.worth){
+      const tableWrap = document.createElement('div');
+      tableWrap.className = 'scroll-x';
+      tableWrap.innerHTML = `
+        <table class="compare-table">
+          <tr><th style="width:20%">Skill</th><th style="width:22%">Worth it?</th><th>Why</th></tr>
+          ${y.worth.map(w => `
+            <tr>
+              <td class="label">${w.tool}</td>
+              <td style="color:var(--amber-soft); font-family:var(--mono); font-size:13px;">${w.verdict}</td>
+              <td>${w.detail}</td>
+            </tr>
+          `).join('')}
+        </table>
+      `;
+      block.appendChild(tableWrap);
+
+      const p2 = document.createElement('p');
+      p2.innerHTML = `<strong>Experience to collect this year:</strong> ${y.intro2}`;
+      block.appendChild(p2);
+    }
+
+    // Year 5 — career paths
+    if(y.paths){
+      const pathsDiv = document.createElement('div');
+      pathsDiv.className = 'grid-3';
+      y.paths.forEach(p => {
+        pathsDiv.innerHTML += `
+          <div class="card">
+            <span class="tag amber">Path</span>
+            <h4>${p.h}</h4>
+            <p style="font-size:0.92rem;">${p.d}</p>
+          </div>
+        `;
+      });
+      block.appendChild(pathsDiv);
+
+      const q = document.createElement('blockquote');
+      q.textContent = y.habit;
+      block.appendChild(q);
+    }
+  });
+}
+
+// ============================================================
+// RENDER: Projects (Part 4)
+// ============================================================
+function renderProjects(){
+  const root = document.getElementById('projects-container');
+  PROJECTS.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card';
+    card.innerHTML = `
+      <div class="project-head">
+        <div class="project-num">${i+1}</div>
+        <div class="project-title-wrap">
+          <span class="project-sector">${p.sector}</span>
+          <div class="project-title">${p.title}</div>
+        </div>
+        <div class="chevron"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="pb-row"><span class="k">Situation</span><p>${p.situation}</p></div>
+          <div class="pb-row"><span class="k">Problem</span><p>${p.problem}</p></div>
+          <div class="pb-row"><span class="k">Data needed</span><p>${p.data}</p></div>
+          <div class="pb-row"><span class="k">Tools</span><p>${p.tools}</p></div>
+          <div class="pb-row"><span class="k">Analysis</span><p>${p.analysis}</p></div>
+          <div class="pb-row"><span class="k">Final result</span><p>${p.result}</p></div>
+          <div class="pb-row impress"><span class="k">Why this impresses employers</span><p>${p.impress}</p></div>
+        </div>
+      </div>
+    `;
+    root.appendChild(card);
+  });
+  root.addEventListener('click', (e) => {
+    const head = e.target.closest('.project-head');
+    if(!head) return;
+    head.closest('.project-card').classList.toggle('open');
+  });
+}
+
+// ============================================================
+// RENDER: Internship steps (Part 5)
+// ============================================================
+function renderInternships(){
+  const root = document.getElementById('internship-container');
+  INTERNSHIP_STEPS.forEach((s, i) => {
+    const block = document.createElement('div');
+    block.className = 'skill-block';
+    block.innerHTML = `
+      <div class="skill-head">
+        <div class="skill-name"><span class="mono-tag">Q${i+1}</span>${s.q}</div>
+        <div class="chevron"></div>
+      </div>
+      <div class="skill-body">
+        <div class="skill-body-inner">
+          <p style="margin:0;">${s.a}</p>
+        </div>
+      </div>
+    `;
+    root.appendChild(block);
+  });
+  root.addEventListener('click', (e) => {
+    const head = e.target.closest('.skill-head');
+    if(!head) return;
+    head.closest('.skill-block').classList.toggle('open');
+  });
+}
+
+// ============================================================
+// RENDER: Market cards (Part 6)
+// ============================================================
+function renderMarket(){
+  const root = document.getElementById('market-container');
+  MARKET_CARDS.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'card fade-up';
+    card.style.marginBottom = '16px';
+    card.innerHTML = `<h4>${c.h}</h4><p style="margin-bottom:0;">${c.body}</p>`;
+    root.appendChild(card);
+  });
+}
+
+// ============================================================
+// RENDER: Weekly bars (Part 7)
+// ============================================================
+function renderWeek(){
+  const root = document.getElementById('week-bars');
+  WEEK_DATA.forEach(w => {
+    const row = document.createElement('div');
+    row.className = 'week-row fade-up';
+    row.innerHTML = `
+      <div class="week-label">${w.label}</div>
+      <div class="week-track"><div class="week-fill ${w.amber ? 'amber' : ''}" data-pct="${w.pct}"></div></div>
+      <div class="week-hours">${w.hours}</div>
+    `;
+    row.title = w.note;
+    root.appendChild(row);
+
+    // also append note text below on mobile-friendly small print
+    const note = document.createElement('p');
+    note.style.fontSize = '0.82rem';
+    note.style.color = 'var(--slate)';
+    note.style.margin = '-6px 0 18px';
+    note.innerHTML = w.note;
+    root.appendChild(note);
+  });
+}
+
+// ============================================================
+// INTERACTIVITY: Spine progress + nodes
+// ============================================================
+function setupSpine(){
+  const track = document.getElementById('spine-track');
+  const fill = document.getElementById('spine-fill');
+  if(!track) return;
+
+  const sections = [
+    {id:'hero', label:'Start'},
+    {id:'position', label:'Position'},
+    {id:'mindset', label:'Mindset'},
+    {id:'roadmap', label:'5-Year Plan'},
+    {id:'portfolio', label:'Portfolio'},
+    {id:'internships', label:'Internships'},
+    {id:'market', label:'Market'},
+    {id:'week', label:'Weekly System'},
+    {id:'mission', label:'Mission'}
+  ];
+
+  // build nodes
+  const nodeEls = [];
+  sections.forEach((s) => {
+    const node = document.createElement('div');
+    node.className = 'spine-node';
+    node.innerHTML = `<span class="spine-label">${s.label}</span>`;
+    node.addEventListener('click', () => {
+      document.getElementById(s.id).scrollIntoView({behavior:'smooth'});
+    });
+    track.appendChild(node);
+    nodeEls.push({el: node, id: s.id});
+  });
+
+  function positionNodes(){
+    const trackHeight = track.offsetHeight;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    sections.forEach((s, i) => {
+      const el = document.getElementById(s.id);
+      if(!el) return;
+      const rect = el.getBoundingClientRect();
+      const elTop = rect.top + window.scrollY;
+      const ratio = docHeight > 0 ? elTop / (document.documentElement.scrollHeight - window.innerHeight) : 0;
+      const posPx = Math.min(Math.max(ratio * trackHeight, 8), trackHeight - 8);
+      nodeEls[i].el.style.top = posPx + 'px';
+    });
+  }
+
+  function updateProgress(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    fill.style.height = Math.min(pct, 100) + '%';
+
+    // active node = last section whose top has passed viewport-mid
+    let activeId = sections[0].id;
+    sections.forEach(s => {
+      const el = document.getElementById(s.id);
+      if(!el) return;
+      const rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight * 0.5) activeId = s.id;
+    });
+    nodeEls.forEach(n => n.el.classList.toggle('active', n.id === activeId));
+
+    // nav links active state
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.dataset.sec === activeId);
+    });
+  }
+
+  window.addEventListener('scroll', () => { updateProgress(); }, {passive:true});
+  window.addEventListener('resize', () => { positionNodes(); updateProgress(); });
+
+  positionNodes();
+  updateProgress();
+}
+
+// ============================================================
+// INTERACTIVITY: Mobile menu
+// ============================================================
+function setupMobileMenu(){
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => menu.classList.remove('open'));
+  });
+}
+
+// ============================================================
+// INTERACTIVITY: Fade-up on scroll
+// ============================================================
+function setupFadeUp(){
+  const els = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.1});
+  els.forEach(el => obs.observe(el));
+}
+
+// ============================================================
+// INTERACTIVITY: Week bar fill animation on view
+// ============================================================
+function setupWeekBars(){
+  const bars = document.querySelectorAll('.week-fill');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        const pct = e.target.dataset.pct;
+        e.target.style.width = pct + '%';
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.3});
+  bars.forEach(b => obs.observe(b));
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderMindset();
+  renderYears();
+  renderProjects();
+  renderInternships();
+  renderMarket();
+  renderWeek();
+
+  setupMobileMenu();
+  setupSpine();
+  setupFadeUp();
+  setupWeekBars();
+
+  // open first item of each accordion-style list by default for discoverability
+  const firstMindset = document.querySelector('#mindset-accordion .skill-block');
+  if(firstMindset) firstMindset.classList.add('open');
+
+  const firstProject = document.querySelector('#projects-container .project-card');
+  if(firstProject) firstProject.classList.add('open');
+});
+
+</script>
+</body>
+</html>

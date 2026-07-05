@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 1 roadmap — Gebze Technical University MIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --card: #ffffff;
+    --ink: #1f2421;
+    --ink2: #5a6058;
+    --ink3: #8b9088;
+    --line: #e3ddd1;
+    --accent: #2f6f4f;
+    --accent-light: #e8f2ec;
+    --accent2: #c9622a;
+    --accent2-light: #fbe9dd;
+    --blue: #2f5f8a;
+    --blue-light: #e7eef5;
+    --warn: #a8761f;
+    --warn-light: #f7eedc;
+    --font-head: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* HERO */
+  .hero {
+    padding: 64px 0 40px;
+    border-bottom: 3px solid var(--ink);
+  }
+  .hero .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.1rem, 6vw, 3.1rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 1.05rem; color: var(--ink2); max-width: 560px;
+  }
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap;
+  }
+  .hero-stat .num {
+    font-family: var(--font-head); font-size: 1.8rem; font-weight: 700; color: var(--accent);
+  }
+  .hero-stat .lbl {
+    font-size: 0.8rem; color: var(--ink3);
+  }
+
+  /* TOC */
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    padding: 24px 0; border-bottom: 1px solid var(--line);
+  }
+  .toc a {
+    font-size: 0.85rem; font-weight: 500; color: var(--ink2);
+    text-decoration: none; padding: 7px 14px;
+    border: 1px solid var(--line); border-radius: 30px;
+    transition: all 0.15s;
+  }
+  .toc a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* SECTION */
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .sec-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--ink); color: var(--bg);
+    font-family: var(--font-head); font-weight: 700; font-size: 1rem;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: var(--font-head); font-size: 1.7rem; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .sec-sub {
+    color: var(--ink3); font-size: 0.95rem; margin-bottom: 28px; max-width: 560px;
+  }
+  h3 {
+    font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+    margin: 28px 0 12px;
+  }
+  p { color: var(--ink2); margin-bottom: 14px; }
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin: 16px 0; }
+  .checklist li {
+    display: flex; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem; color: var(--ink2);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist .box {
+    flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px;
+    border: 1.5px solid var(--ink3); border-radius: 4px;
+  }
+  .checklist strong { color: var(--ink); }
+
+  /* MONTH CARDS */
+  .month-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+  .month-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .month-card .m-head {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px;
+  }
+  .month-card .m-tag {
+    font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: var(--accent);
+  }
+  .month-card .m-title {
+    font-size: 0.95rem; color: var(--ink3); font-weight: 500;
+  }
+  .month-card .m-items { list-style: none; }
+  .month-card .m-items li {
+    font-size: 0.92rem; color: var(--ink2); padding: 4px 0; padding-left: 18px;
+    position: relative;
+  }
+  .month-card .m-items li::before {
+    content: '—'; position: absolute; left: 0; color: var(--ink3);
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--accent-light); border-left: 4px solid var(--accent);
+    padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 20px 0;
+    font-size: 0.92rem; color: var(--ink2);
+  }
+  .callout strong { color: var(--accent); }
+  .callout.warn { background: var(--warn-light); border-color: var(--warn); }
+  .callout.warn strong { color: var(--warn); }
+  .callout.blue { background: var(--blue-light); border-color: var(--blue); }
+  .callout.blue strong { color: var(--blue); }
+  .callout.orange { background: var(--accent2-light); border-color: var(--accent2); }
+  .callout.orange strong { color: var(--accent2); }
+
+  /* TOOL CARDS */
+  .tool-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-top: 16px;
+  }
+  .tool-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .tool-card .t-name {
+    font-weight: 600; font-size: 0.98rem; margin-bottom: 6px; color: var(--ink);
+  }
+  .tool-card .t-why {
+    font-size: 0.85rem; color: var(--ink3); line-height: 1.5;
+  }
+  .tool-card .t-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 2px 9px; border-radius: 20px; margin-bottom: 8px;
+  }
+  .tag-must { background: var(--accent-light); color: var(--accent); }
+  .tag-good { background: var(--blue-light); color: var(--blue); }
+
+  /* STEPS */
+  .steps { margin-top: 16px; }
+  .step {
+    display: flex; gap: 18px; padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .step:first-child { border-top: none; }
+  .step .s-num {
+    font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+    color: var(--ink3); flex-shrink: 0; width: 32px;
+  }
+  .step .s-body h4 {
+    font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 4px;
+  }
+  .step .s-body p { font-size: 0.92rem; margin-bottom: 0; }
+
+  /* TARGET TABLE */
+  .target-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.88rem; }
+  .target-table th {
+    background: var(--ink); color: var(--bg);
+    text-align: left; padding: 10px 14px; font-weight: 500;
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .target-table th:first-child { border-radius: 8px 0 0 0; }
+  .target-table th:last-child { border-radius: 0 8px 0 0; }
+  .target-table td {
+    padding: 11px 14px; border-bottom: 1px solid var(--line); color: var(--ink2);
+    vertical-align: top;
+  }
+  .target-table tr:nth-child(even) td { background: #f4f1e9; }
+
+  /* FAQ */
+  details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  summary {
+    padding: 14px 18px; cursor: pointer; font-weight: 600; font-size: 0.95rem;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--accent); font-size: 1.2rem; font-weight: 400; }
+  details[open] summary::after { content: '−'; }
+  .faq-body { padding: 0 18px 16px; font-size: 0.9rem; color: var(--ink2); }
+
+  /* PROGRESS BAR (decorative, end of doc) */
+  .finish {
+    text-align: center; padding: 48px 0 0;
+  }
+  .finish h2 { font-size: 1.5rem; }
+  .finish p { max-width: 480px; margin: 0 auto 8px; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 44px 0 28px; }
+    section { padding: 36px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Year 1 survival guide · Gebze Technical University · MIS</div>
+    <h1>Your first year, mapped out so you never have to wonder "what now?"</h1>
+    <p>This is the exact path: what to learn, what to build, how internships actually work, and how to walk out of Year 1 already ahead of almost everyone else in your class.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">12</div><div class="lbl">months covered</div></div>
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">core skills to lock in</div></div>
+      <div class="hero-stat"><div class="num">2</div><div class="lbl">real projects by June</div></div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <a href="#mindset">Mindset</a>
+    <a href="#skills">What to learn</a>
+    <a href="#tools">Tools</a>
+    <a href="#months">Month by month</a>
+    <a href="#internship">Getting an internship</a>
+    <a href="#prepare">Preparing for work</a>
+    <a href="#mistakes">Common mistakes</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section id="mindset">
+    <div class="sec-num">1</div>
+    <h2>The one idea that matters more than any tool</h2>
+    <p class="sec-sub">Read this before anything else — it changes how you should spend every hour this year.</p>
+
+    <p>Most first-year students spend their time trying to get good grades and assume the job search starts in Year 3 or 4. That is too late. By the time you start looking for an internship, companies want to see <strong>proof</strong> that you can do something useful — not just a transcript.</p>
+
+    <p>Proof means: things you built, problems you solved, and a way to show it (a portfolio, a GitHub page, a small project you can talk about in an interview). Grades alone don't prove this. A finished project does.</p>
+
+    <div class="callout">
+      <strong>Your Year 1 goal in one sentence:</strong> finish this year with two real, working mini-projects you built yourself, basic comfort in SQL and Excel, and a public place (like GitHub or a simple website) where someone can see what you've done.
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="skills">
+    <div class="sec-num">2</div>
+    <h2>What to actually learn this year</h2>
+    <p class="sec-sub">Not everything at once. This order matters — each one builds on the last.</p>
+
+    <h3>Learn in this order</h3>
+    <ul class="checklist">
+      <li><div class="box"></div><span><strong>SQL first.</strong> This is how you ask a database a question, like "show me all customers who spent over 1000 lira last month." Almost every data-related job needs this, no exceptions. Start here, not with Python.</span></li>
+      <li><div class="box"></div><span><strong>Excel, properly.</strong> Not just typing numbers in cells — learn pivot tables (a way of summarizing large amounts of data quickly) and basic formulas. This is still used everywhere, even at modern companies.</span></li>
+      <li><div class="box"></div><span><strong>One visualization tool: Power BI.</strong> This turns raw numbers into charts and dashboards a manager can actually look at and understand in five seconds. Power BI is the more common choice in Europe and at industrial/manufacturing companies, which fits where you are.</span></li>
+      <li><div class="box"></div><span><strong>Basic statistics (the thinking, not the math).</strong> Understanding ideas like "is this difference actually meaningful, or could it just be random luck" — this is what separates someone who reads a chart from someone who understands what it means.</span></li>
+      <li><div class="box"></div><span><strong>Python — only after the above feels comfortable.</strong> Mainly used to clean messy data and automate repetitive tasks. Don't rush to this first; it's more useful once you already know what question you're trying to answer.</span></li>
+    </ul>
+
+    <div class="callout blue">
+      <strong>Why this order, specifically:</strong> SQL and Excel are what almost every entry-level data job tests for first. Learning Python before you're comfortable with these is like learning to drive a race car before you've driven a normal one — it looks impressive but it's the wrong first step.
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="tools">
+    <div class="sec-num">3</div>
+    <h2>The tools, explained simply</h2>
+    <p class="sec-sub">Every tool here, what it actually is, and why it matters — no assumed knowledge.</p>
+
+    <div class="tool-grid">
+      <div class="tool-card">
+        <span class="t-tag tag-must">Must learn</span>
+        <div class="t-name">SQL</div>
+        <div class="t-why">A language for asking a database questions. Example: "find every order placed in March." Free to learn — start with Mode Analytics or W3Schools SQL tutorial.</div>
+      </div>
+      <div class="tool-card">
+        <span class="t-tag tag-must">Must learn</span>
+        <div class="t-name">Excel</div>
+        <div class="t-why">A spreadsheet program. You likely know the basics already — go further into pivot tables and lookups, which let you summarize and search large amounts of data fast.</div>
+      </div>
+      <div class="tool-card">
+        <span class="t-tag tag-must">Must learn</span>
+        <div class="t-name">Power BI</div>
+        <div class="t-why">A free Microsoft tool that turns spreadsheet or database data into visual charts and interactive dashboards. Free to download and learn via Microsoft Learn.</div>
+      </div>
+      <div class="tool-card">
+        <span class="t-tag tag-good">Learn after</span>
+        <div class="t-name">Python</div>
+        <div class="t-why">A programming language used to automate tasks and clean messy data. Learn the basics (variables, loops) then move to a library called pandas, built specifically for working with data tables.</div>
+      </div>
+      <div class="tool-card">
+        <span class="t-tag tag-good">Learn after</span>
+        <div class="t-name">GitHub</div>
+        <div class="t-why">A free website where you store and show off your code and projects publicly. This becomes your portfolio — the proof mentioned in Section 1.</div>
+      </div>
+      <div class="tool-card">
+        <span class="t-tag tag-good">Learn after</span>
+        <div class="t-name">LinkedIn</div>
+        <div class="t-why">A professional networking website. Companies and recruiters search here. You need a complete, real profile by the end of this year, even if you have little to show yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="months">
+    <div class="sec-num">4</div>
+    <h2>Month by month — exactly what to do</h2>
+    <p class="sec-sub">Follow this in order. Each month builds toward your first real project and your first internship application.</p>
+
+    <div class="month-grid">
+
+      <div class="month-card">
+        <div class="m-head"><span class="m-tag">Month 1–2</span><span class="m-title">Get the foundations moving</span></div>
+        <ul class="m-items">
+          <li>Start a free SQL course (W3Schools SQL tutorial or Mode Analytics SQL tutorial — both free)</li>
+          <li>Create your LinkedIn profile properly: real photo, short bio, university listed</li>
+          <li>Create a GitHub account — you won't use it much yet, just get it set up</li>
+          <li>Start following 10–15 data/business professionals on LinkedIn to see what the field actually looks like</li>
+        </ul>
+      </div>
+
+      <div class="month-card">
+        <div class="m-head"><span class="m-tag">Month 3–4</span><span class="m-title">Get comfortable with real data</span></div>
+        <ul class="m-items">
+          <li>Finish the basics of SQL: filtering, sorting, joining two tables together</li>
+          <li>Download a free, realistic dataset (Kaggle.com has many, free) — pick something simple like sales data</li>
+          <li>Practice writing 5–10 SQL questions against it yourself, like "which product sold the most"</li>
+          <li>Start learning Excel pivot tables using the same dataset</li>
+        </ul>
+      </div>
+
+      <div class="month-card">
+        <div class="m-head"><span class="m-tag">Month 5–6</span><span class="m-title">Build your first real mini-project</span></div>
+        <ul class="m-items">
+          <li>Pick one business question to answer (example: "which month had the lowest sales and why")</li>
+          <li>Use SQL or Excel to answer it with the dataset from before</li>
+          <li>Install Power BI (free) and build one simple dashboard showing your findings</li>
+          <li>Write a short, one-paragraph explanation: what you found and what you'd recommend — this paragraph matters more than the dashboard itself</li>
+          <li>Put it all on GitHub with a clear description, even if it feels small</li>
+        </ul>
+      </div>
+
+      <div class="month-card">
+        <div class="m-head"><span class="m-tag">Month 7–8</span><span class="m-title">Go deeper, start a second project</span></div>
+        <ul class="m-items">
+          <li>Learn Excel formulas you haven't used yet (VLOOKUP or XLOOKUP, basic IF statements)</li>
+          <li>Pick a second, different business scenario (example: a company's customers are leaving — find out why)</li>
+          <li>This time, try to make the dataset messier on purpose (delete some values, add typos) and practice cleaning it — this is a skill almost nobody practices early, and it's extremely valuable</li>
+          <li>Reach out to 3–5 GTU alumni or upperclassmen on LinkedIn just to ask what their experience has been — don't ask for a job, just ask for advice</li>
+        </ul>
+      </div>
+
+      <div class="month-card">
+        <div class="m-head"><span class="m-tag">Month 9–10</span><span class="m-title">Start basic Python, polish everything</span></div>
+        <ul class="m-items">
+          <li>Start Python basics — variables, loops, and the pandas library specifically for working with data</li>
+          <li>Go back and clean up your two GitHub projects — better descriptions, clearer charts, clearer written conclusions</li>
+          <li>Update your LinkedIn "About" section to mention your two projects in plain language</li>
+          <li>Start looking at what summer internship postings look like, even if you're not applying yet — get familiar with the language they use</li>
+        </ul>
+      </div>
+
+      <div class="month-card">
+        <div class="m-head"><span class="m-tag">Month 11–12</span><span class="m-title">Get ready to actually apply</span></div>
+        <ul class="m-items">
+          <li>Build a simple one-page CV — university, your two projects (with links), skills, languages</li>
+          <li>Practice explaining both projects out loud, in plain language, like you're talking to someone non-technical</li>
+          <li>Start applying to your first summer internships (see Section 5 below for exactly where)</li>
+          <li>Don't panic if Year 1 internships are hard to land — the goal this year is practice applying, not necessarily getting hired immediately</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="internship">
+    <div class="sec-num">5</div>
+    <h2>How internships actually work — and how to get one</h2>
+    <p class="sec-sub">Most students get this wrong. Here's what's realistic in Year 1 versus later, and exactly where to look.</p>
+
+    <div class="callout warn">
+      <strong>Honest expectation-setting:</strong> Landing a strong internship in Year 1 is rare and not the main goal. The realistic goal this year is: build your two projects, get comfortable applying, and maybe land a small, informal first opportunity. Your strongest internship chances come in Year 2 and Year 3 — but the work you do this year is exactly what makes those possible.
+    </div>
+
+    <h3>Where to actually look</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="s-num">1</div>
+        <div class="s-body">
+          <h4>University career center</h4>
+          <p>GTU has a career office — visit it in person, not just online. They often know about local company openings before they appear publicly anywhere else.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="s-num">2</div>
+        <div class="s-body">
+          <h4>LinkedIn, with the right search terms</h4>
+          <p>Don't just search "internship." Search "data analyst intern," "business analyst intern," and also local-flavored titles like "SAP intern" or "digitalization intern" — manufacturing companies near Gebze often use these instead of typical tech titles.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="s-num">3</div>
+        <div class="s-body">
+          <h4>Direct company career pages</h4>
+          <p>Large companies with a presence near Gebze (Siemens, Bosch, SAP, and similar) run their own structured internship programs with specific application windows — check their official career pages directly, since these often open 6+ months ahead of the actual internship.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="s-num">4</div>
+        <div class="s-body">
+          <h4>Small businesses near you, informally</h4>
+          <p>You don't need a famous company name for your first experience. Offer a small local business a free or very low-cost mini-analysis project (like Project 1 in Section 4) in exchange for a written reference or testimonial. This counts as real experience and is much easier to get than a formal internship.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Companies and roles worth targeting</h3>
+    <table class="target-table">
+      <thead>
+        <tr><th>Type of company</th><th>What to search for</th><th>Why it fits a beginner</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Large manufacturing/industrial firms near Gebze</td><td>"Digitalization intern," "SAP intern," "IT intern"</td><td>Structured programs, realistic for first-years</td></tr>
+        <tr><td>Turkish e-commerce/tech companies</td><td>"Data analyst intern," "business intern"</td><td>Lower bar to entry, good first technical exposure</td></tr>
+        <tr><td>Local small businesses</td><td>No formal title — just ask directly</td><td>Easiest entry point, real practice, low pressure</td></tr>
+        <tr><td>Big 4 consulting (Deloitte, PwC, Accenture)</td><td>"Technology consulting intern"</td><td>Harder to get in Year 1, good to start watching for Year 2-3</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>The single biggest internship tip:</strong> when you apply, mention your GitHub projects directly in your application message, even briefly: "I built a dashboard analyzing sales data — link here." This alone puts you ahead of most first-year applicants, who apply with nothing to show.
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="prepare">
+    <div class="sec-num">6</div>
+    <h2>How to prepare yourself for real work</h2>
+    <p class="sec-sub">Skills get you noticed. These habits get you hired and kept.</p>
+
+    <h3>Practice explaining your work in plain language</h3>
+    <p>This is the single most underrated skill. Before any interview, practice saying out loud, in simple words, what your project found and why it matters — as if explaining it to a parent or friend with no technical background. If you can't explain it simply, you don't understand it well enough yet.</p>
+
+    <h3>Get comfortable with messy, imperfect data</h3>
+    <p>Real company data is never as clean as tutorial datasets. Deliberately practice with messy spreadsheets — missing values, inconsistent formatting, duplicate entries. Being able to clean this calmly, instead of panicking, is exactly what separates someone ready for a real job from someone who's only practiced with perfect examples.</p>
+
+    <h3>Build the habit of asking "so what?"</h3>
+    <p>Every time you finish a chart or a number, ask yourself: so what? Why does this matter to someone running the business? If you can't answer that, the analysis isn't finished yet. Companies don't pay for charts — they pay for decisions made easier.</p>
+
+    <h3>Start using AI tools, but verify everything they tell you</h3>
+    <p>AI tools (like ChatGPT or Copilot) are excellent at speeding up repetitive work — writing a first-draft SQL query, summarizing data, or cleaning text. But always check their output yourself rather than trusting it blindly. Being someone who can catch an AI's mistake is becoming a genuinely valuable skill, not a side habit.</p>
+
+    <div class="callout orange">
+      <strong>A small daily habit that compounds fast:</strong> spend 20–30 minutes a day on this, consistently, rather than a few long weekend sessions. Skills like SQL and Excel are built through repetition, not cramming — daily small practice beats occasional long sessions by a wide margin over a year.
+    </div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section id="mistakes">
+    <div class="sec-num">7</div>
+    <h2>Mistakes to avoid this year</h2>
+
+    <ul class="checklist">
+      <li><div class="box"></div><span><strong>Waiting until Year 3 to start building anything.</strong> By then, the gap between you and a prepared student is large and hard to close quickly.</span></li>
+      <li><div class="box"></div><span><strong>Collecting certificates with no project to back them up.</strong> A certificate alone proves you finished a course, not that you can actually do the work. Always pair learning with a real, finished project.</span></li>
+      <li><div class="box"></div><span><strong>Only practicing on clean, perfect tutorial datasets.</strong> This builds false confidence. Real data is messy — practice with messy data on purpose.</span></li>
+      <li><div class="box"></div><span><strong>Learning many tools shallowly instead of one or two deeply.</strong> Knowing Power BI well is more valuable than knowing five tools poorly.</span></li>
+      <li><div class="box"></div><span><strong>Never writing down a final recommendation after analysis.</strong> A chart without a conclusion is unfinished work. Always end with: "here's what this means, here's what I'd do."</span></li>
+    </ul>
+  </section>
+
+  <!-- SECTION 8 -->
+  <section id="faq">
+    <div class="sec-num">8</div>
+    <h2>Quick answers to questions you'll probably have</h2>
+
+    <details>
+      <summary>What if I don't get an internship in Year 1?</summary>
+      <div class="faq-body">Completely normal and expected. Most students don't. What matters is that you used Year 1 to build real skills and at least one project, so Year 2 and Year 3 internship applications are much stronger than if you'd waited.</div>
+    </details>
+
+    <details>
+      <summary>Should I focus on grades or these skills?</summary>
+      <div class="faq-body">Don't fail your courses, but don't over-optimize for perfect grades either. A solid, passing GPA plus two real projects beats a perfect GPA with nothing to show when you're applying for internships.</div>
+    </details>
+
+    <details>
+      <summary>Do I need to learn English better too?</summary>
+      <div class="faq-body">Yes — strongly recommended. Most international job postings, learning resources, and remote opportunities assume comfortable English. Treat improving your English as seriously as learning SQL this year.</div>
+    </details>
+
+    <details>
+      <summary>What if my projects feel too simple compared to what I see online?</summary>
+      <div class="faq-body">A finished simple project beats an unfinished ambitious one every time. Hiring managers care that you completed something real and can explain it clearly — not that it looks impressively complex.</div>
+    </details>
+
+    <details>
+      <summary>Should I learn Python or SQL first?</summary>
+      <div class="faq-body">SQL first, always. It's faster to learn, more universally required for entry-level roles, and it builds the thinking skills (asking the database the right question) that make Python much easier to learn afterward.</div>
+    </details>
+  </section>
+
+  <div class="finish">
+    <h2>The honest summary</h2>
+    <p>Learn SQL and Excel first. Build two real projects with a written conclusion, not just a chart. Put them on GitHub. Apply for internships even if you think you're not ready. Keep going every week, even just 20 minutes a day.</p>
+    <p style="color: var(--ink3); font-size: 0.85rem; margin-top: 24px;">Built for a first-year MIS student at Gebze Technical University · revisit this every few months and adjust</p>
+  </div>
+
+</div>
+</body>
+</html>
